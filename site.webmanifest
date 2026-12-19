@@ -1,0 +1,10 @@
+{
+  "name": "Для Лизочки — новогоднее приключение",
+  "short_name": "Для Лизочки",
+  "lang": "ru",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#170b18",
+  "theme_color": "#170b18",
+  "icons": []
+}
