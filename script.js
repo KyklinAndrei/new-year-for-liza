@@ -2,10 +2,30 @@ const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
 const gifts = [
-  { icon: "♥", eyebrow: "маленькое признание", title: "Ты — моё любимое чудо", body: "Лизочка, мне нравится твой характер, твоя улыбка и смех, твоя забота и то, какая ты настоящая. Даже твои милые вредности — да, я включил их в список, смирись 😁. Я очень ценю тебя. И хочу, чтобы ты никогда не сомневалась: ты для меня особенная." },
-  { icon: "✦", eyebrow: "три обещания", title: "Я постараюсь, честно", body: "<p>♥ Обязательно крепко обниму тебя при встрече.</p><p>♥ Буду стараться чаще радовать тебя.</p><p>♥ Буду напоминать, какая ты особенная.</p><p>И да, пункт про обнимашки я считаю самым важным. Тут без обсуждений.</p>" },
-  { icon: "❄", eyebrow: "открой, когда скучаешь по мне", title: "Маленькое напоминание", body: "Если вдруг соскучишься, представь, что я сейчас рядом, улыбаюсь тебе и говорю: «Эй, зайка, всё хорошо. Я здесь, я думаю о тебе и очень хочу поскорее увидеться». Расстояние — это километры на карте, а не то, насколько человек дорог." },
-  { icon: "🎁", eyebrow: "самый главный сюрприз", title: "Моей любимой Лизочке", body: "<p>Лизочка, я хочу, чтобы ты знала, как сильно я тебя люблю и ценю. Мне дорого всё, что связано с тобой: твой характер, твой смех, твоя забота и даже те моменты, когда ты немного вредничаешь. 😁</p><p>Мы уже виделись, и я очень хочу снова оказаться рядом с тобой. Хочу обнять тебя крепко-крепко и не думать о расстоянии хотя бы в этот момент.</p><p>Я рад, что мы выбрали быть вместе. Не обещаю, что каждый день будет идеальным, но обещаю стараться, беречь наши чувства и делать всё, чтобы у нас было больше счастливых моментов.</p><p>Пусть 2027 год принесёт нам больше улыбок, тёплых разговоров и, самое главное, настоящих встреч. Я очень жду того дня, когда смогу сказать всё это не через экран.</p><p>С Новым годом, моё солнышко. Ты очень-очень дорога мне. ❤️</p><p><em>Тот, кто очень ждёт встречи с тобой.</em></p>" }
+  {
+    icon: "♥",
+    eyebrow: "первое письмо · просто потому что ты — это ты",
+    title: "Мне нравится именно ты",
+    body: "<p>Лиз, знаешь, мне не нужно искать какую-то одну причину, почему ты мне дорога. Мне нравится твой характер — настоящий, со всеми его оттенками. Нравится твоя улыбка и то, как звучит твой смех. Нравится твоя забота и то, что рядом с тобой даже обычный разговор может стать особенным.</p><p>И да, твои маленькие вредности я тоже заметил. 😁 Не думай, что они останутся без внимания! Но даже они — часть тебя, а мне хочется узнавать тебя всё лучше.</p><p>Это письмо не про громкие обещания. Просто хочу, чтобы ты знала: я замечаю в тебе много хорошего и очень ценю, что ты есть в моей жизни.</p>"
+  },
+  {
+    icon: "✦",
+    eyebrow: "три обещания · договор без мелкого шрифта",
+    title: "Мои маленькие обещания",
+    body: "<p><strong>Первое:</strong> при встрече я обязательно обниму тебя крепко-крепко. И, возможно, не сразу захочу отпускать. ❤️</p><p><strong>Второе:</strong> буду стараться чаще радовать тебя — не только по праздникам, а маленькими приятными вещами в обычные дни.</p><p><strong>Третье:</strong> буду напоминать тебе, какая ты особенная, особенно в те дни, когда сама вдруг об этом забудешь.</p><p>Подписано: один очень серьёзный человек. Ну… почти серьёзный. 😁</p>"
+  },
+  {
+    icon: "❄",
+    eyebrow: "открой, когда скучаешь по мне",
+    title: "Я мысленно рядом",
+    body: "<p>Зайка, остановись на секундочку, вдохни и представь, что я рядом. Не нужно сейчас никуда спешить и не нужно притворяться, будто ты совсем не скучаешь.</p><p>Можешь перечитать это письмо, улыбнуться или написать мне всего одно слово. Иногда даже маленькое сообщение помогает почувствовать себя ближе.</p><p>А теперь мысленные обнимашки: крепкие, долгие и с небольшим покачиванием из стороны в сторону. Отказы не принимаются. 🤗</p>"
+  },
+  {
+    icon: "🎁",
+    eyebrow: "самый главный сюрприз · письмо в будущее",
+    title: "Давай встретим ещё много новых лет",
+    body: "<p>Моя любимая Лизочка, с Новым годом! Когда я думаю о наступающем годе, мне хочется загадать не что-то большое и далёкое, а много простых счастливых моментов, которые мы сможем разделить.</p><p>Я рад, что после всего, через что нам пришлось пройти, мы снова выбрали быть вместе. Для меня это не повод считать, что теперь всё должно быть идеально. Это повод бережнее относиться друг к другу, разговаривать, слышать и продолжать узнавать друг друга.</p><p>Я очень хочу, чтобы впереди у нас было больше дней, когда мы можем не смотреть на расстояние в телефоне, а просто быть рядом. Чтобы однажды мы встретились, я обнял тебя, посмотрел в глаза и смог сказать всё это лично.</p><p>Пусть 2027-й будет для тебя добрым, ярким и полным поводов гордиться собой. А я постараюсь быть тем человеком, с которым тебе спокойно, интересно и тепло.</p><p>Спасибо, что ты есть, Лиза. Я люблю тебя и очень жду нашей следующей встречи.</p><p><em>Тот, кто очень ждёт встречи с тобой.</em></p>"
+  }
 ];
 
 const modal = $("#giftModal");
@@ -91,70 +111,8 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-// Оригинальная мелодия с колокольчиками синтезируется прямо в браузере.
-// Не нужны внешние аудиофайлы или музыкальные сервисы.
-const soundToggle = $("#soundToggle");
-let musicOn = false;
-let musicContext = null;
-let musicTimer = null;
-let noteIndex = 0;
-const melody = [659.25, 783.99, 987.77, 783.99, 659.25, 523.25, 587.33, 659.25, 783.99, 880, 987.77, 880, 783.99, 659.25, 587.33, 523.25];
-function playBell(frequency, startAt) {
-  if (!musicContext) return;
-  const master = musicContext.createGain();
-  master.gain.setValueAtTime(0.0001, startAt);
-  master.gain.exponentialRampToValueAtTime(0.12, startAt + 0.018);
-  master.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.72);
-  master.connect(musicContext.destination);
-  [1, 2.01, 3.92].forEach((partial, index) => {
-    const oscillator = musicContext.createOscillator();
-    const partialGain = musicContext.createGain();
-    oscillator.type = index === 0 ? "sine" : "triangle";
-    oscillator.frequency.value = frequency * partial;
-    partialGain.gain.value = index === 0 ? 1 : (index === 1 ? 0.22 : 0.08);
-    oscillator.connect(partialGain);
-    partialGain.connect(master);
-    oscillator.start(startAt);
-    oscillator.stop(startAt + 0.76);
-  });
-}
-async function startMusic() {
-  try {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) throw new Error("Web Audio is not supported");
-    if (!musicContext) musicContext = new AudioContextClass();
-    await musicContext.resume();
-    if (musicTimer) window.clearInterval(musicTimer);
-    noteIndex = 0;
-    playBell(melody[noteIndex++], musicContext.currentTime + 0.03);
-    musicTimer = window.setInterval(() => {
-      if (!musicContext || musicContext.state !== "running") return;
-      playBell(melody[noteIndex % melody.length], musicContext.currentTime + 0.02);
-      noteIndex += 1;
-    }, 360);
-    musicOn = true;
-    soundToggle.setAttribute("aria-pressed", "true");
-    soundToggle.setAttribute("aria-label", "Выключить музыку");
-    $("#soundLabel").textContent = "Музыка включена";
-  } catch (error) {
-    $("#soundLabel").textContent = "Музыка недоступна";
-  }
-}
-async function stopMusic() {
-  if (musicTimer) window.clearInterval(musicTimer);
-  musicTimer = null;
-  musicOn = false;
-  if (musicContext && musicContext.state === "running") await musicContext.suspend();
-  soundToggle.setAttribute("aria-pressed", "false");
-  soundToggle.setAttribute("aria-label", "Включить музыку");
-  $("#soundLabel").textContent = "Музыка";
-}
-soundToggle.addEventListener("click", () => {
-  if (musicOn) stopMusic();
-  else startMusic();
-});
+// Кнопка начала приключения только прокручивает страницу к подаркам.
 $("#startBtn").addEventListener("click", () => {
-  if (!musicOn) startMusic();
   $("#gifts").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 });
 
