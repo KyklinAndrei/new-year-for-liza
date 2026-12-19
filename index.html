@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#190d1d">
+  <meta name="description" content="Маленькое новогоднее приключение, приготовленное с любовью для Лизы." />
+  <meta property="og:title" content="Для Лизочки — новогоднее приключение" />
+  <meta property="og:description" content="Несколько сюрпризов, тёплые слова и одна секретная коробочка." />
+  <title>Для Лизочки ✨ Новогоднее приключение</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="glow glow--pink" aria-hidden="true"></div>
+  <div class="glow glow--gold" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="В начало">для Лизочки <span>♥</span></a>
+    <button class="sound-toggle" id="soundToggle" type="button" aria-label="Включить музыку" aria-pressed="false">
+      <span class="sound-icon" aria-hidden="true">♫</span><span id="soundLabel">Музыка</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-copy reveal is-visible">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> маленькое новогоднее приключение · 2027</p>
+        <h1>Солнышко,<br><em>приготовься</em><br>к чуду!</h1>
+        <p class="hero-lead">Я приготовил для тебя кое-что особенное. Здесь спрятаны маленькие подарки, тёплые слова и одна секретная коробочка. Не торопись — открывай всё по очереди. ❤️</p>
+        <button class="primary-btn" id="startBtn" type="button">Начать приключение <span aria-hidden="true">↗</span></button>
+        <p class="tiny-note">P.S. Улыбаться во время прохождения обязательно. Это условие 😁</p>
+      </div>
+
+      <div class="hero-art reveal is-visible" role="img" aria-label="Большая праздничная ёлка, подарки и сияющие огоньки">
+        <div class="moon"></div>
+        <span class="star star--a">✦</span><span class="star star--b">✧</span><span class="star star--c">✦</span>
+        <div class="tree-glow"></div>
+        <div class="tree">
+          <div class="tree-layer tree-layer--one"></div><div class="tree-layer tree-layer--two"></div><div class="tree-layer tree-layer--three"></div>
+          <div class="tree-trunk"></div><div class="tree-star">★</div>
+          <i class="ornament ornament--one"></i><i class="ornament ornament--two"></i><i class="ornament ornament--three"></i><i class="ornament ornament--four"></i><i class="ornament ornament--five"></i>
+          <i class="garland garland--one"></i><i class="garland garland--two"></i><i class="garland garland--three"></i>
+        </div>
+        <div class="gift gift--one"><b>♥</b></div><div class="gift gift--two"><b>✦</b></div><div class="gift gift--three"><b>✧</b></div>
+        <div class="snow-hill"></div><span class="art-caption">с теплом, даже на расстоянии</span>
+      </div>
+      <a class="scroll-hint" href="#countdown">Листай вниз <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="countdown section reveal" id="countdown" aria-labelledby="countdown-title">
+      <div><p class="eyebrow">до нового года осталось</p><h2 id="countdown-title">Совсем немного до <em>2027</em></h2><p class="muted">Отсчёт идёт по местному времени устройства, на котором открыт сайт.</p></div>
+      <div class="timer" aria-label="Обратный отсчёт">
+        <div><strong id="days">00</strong><span>дней</span></div><b>:</b>
+        <div><strong id="hours">00</strong><span>часов</span></div><b>:</b>
+        <div><strong id="minutes">00</strong><span>минут</span></div><b>:</b>
+        <div><strong id="seconds">00</strong><span>секунд</span></div>
+      </div>
+      <p class="countdown-foot" id="countdownMessage">Пусть новый год принесёт нам побольше поводов улыбаться друг другу. ✨</p>
+    </section>
+
+    <section class="section intro reveal" id="little-note">
+      <p class="eyebrow">для тебя, моя хорошая</p>
+      <h2>Знаешь, что мне в тебе нравится?</h2>
+      <p class="intro-text">Твой характер, твоя улыбка и смех, твоя забота… И даже твои милые вредности. Хотя иногда я подозреваю, что ты специально проверяешь моё терпение. 😁 А если серьёзно — мне нравится в тебе очень многое. Просто <em>ты</em>.</p>
+      <div class="note-stamp" aria-hidden="true">прочитай<br>и улыбнись <span>♥</span></div>
+    </section>
+
+    <section class="section gifts-section" id="gifts">
+      <div class="section-heading reveal">
+        <p class="eyebrow">небольшие сюрпризы</p>
+        <h2>Подарки ждут,<br><em>не заставляй их волноваться</em></h2>
+        <p class="muted">Нажимай на коробочки по одной. В каждой спрятано кое-что для тебя.</p>
+      </div>
+      <div class="gift-grid">
+        <button class="gift-card reveal" data-gift="0" type="button"><span class="gift-number">01</span><span class="box-illustration box-illustration--pink"><i></i><b>♥</b></span><strong>Маленькое признание</strong><small>Открой меня</small></button>
+        <button class="gift-card reveal" data-gift="1" type="button"><span class="gift-number">02</span><span class="box-illustration box-illustration--gold"><i></i><b>✦</b></span><strong>Три обещания</strong><small>Открой меня</small></button>
+        <button class="gift-card reveal" data-gift="2" type="button"><span class="gift-number">03</span><span class="box-illustration box-illustration--red"><i></i><b>❄</b></span><strong>Когда скучаешь</strong><small>Открой меня</small></button>
+        <button class="gift-card gift-card--secret reveal" data-gift="3" type="button"><span class="gift-number">04 · секрет</span><span class="box-illustration box-illustration--secret"><i></i><b>?</b></span><strong>Последняя коробочка</strong><small>Только для тебя</small></button>
+      </div>
+      <p class="gift-hint" id="giftHint" aria-live="polite">Самый главный подарок откроется после первых трёх. 🤫</p>
+    </section>
+
+    <section class="section distance reveal">
+      <div class="distance-orbit" aria-hidden="true"><span class="orbit-heart">♥</span><span class="orbit-star">✦</span><span class="orbit-dot"></span><span class="orbit-dot orbit-dot--two"></span></div>
+      <div><p class="eyebrow">даже если нас разделяют километры</p><h2>Расстояние ничего<br><em>не меняет в моих чувствах.</em></h2><p class="distance-text">Мы уже виделись, и мне хочется, чтобы однажды таких встреч стало намного больше. Я очень жду момента, когда смогу обнять тебя не через экран, а по-настоящему.</p></div>
+    </section>
+
+    <section class="section mini-game reveal" id="game">
+      <p class="eyebrow">маленькая проверка</p>
+      <h2>Вопрос на внимательность, <em>котёнок</em></h2>
+      <p class="muted">Какой пункт я точно обещаю выполнить при встрече?</p>
+      <div class="answers">
+        <button type="button" data-answer="wrong">Устроить соревнование, кто дольше не моргнёт</button>
+        <button type="button" data-answer="right">Крепко-крепко тебя обнять</button>
+        <button type="button" data-answer="wrong">Спрятать все вкусняшки и отрицать очевидное</button>
+      </div>
+      <p class="game-result" id="gameResult" aria-live="polite"></p>
+    </section>
+
+    <section class="section final-section reveal" id="final">
+      <div class="final-sparkle" aria-hidden="true">✧</div>
+      <p class="eyebrow">и кое-что напоследок</p>
+      <h2>Самое главное<br>я оставил <em>на потом.</em></h2>
+      <p>Когда будешь готова — открой последнюю коробочку. Там будет письмо, которое я очень хочу, чтобы ты прочитала.</p>
+      <button class="outline-btn" id="finalGiftBtn" type="button">Открыть последнюю коробочку <span aria-hidden="true">♥</span></button>
+    </section>
+  </main>
+
+  <footer><span>Сделано с любовью</span><b>♥</b><span>для моей Лизочки · 2027</span></footer>
+
+  <div class="modal" id="giftModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" tabindex="-1">
+      <button class="modal-close" type="button" aria-label="Закрыть" data-close>×</button>
+      <div class="modal-icon" id="modalIcon" aria-hidden="true">♥</div>
+      <p class="eyebrow" id="modalEyebrow">маленький подарок</p>
+      <h2 id="modalTitle">Для тебя</h2>
+      <div class="modal-text" id="modalText"></div>
+      <button class="primary-btn modal-next" id="modalNext" type="button">Мне нравится ♥</button>
+    </div>
+  </div>
+
+  <audio id="bgMusic" src="assets/new-year-melody.wav" preload="auto" loop></audio>
+  <script src="script.js"></script>
+</body>
+</html>
