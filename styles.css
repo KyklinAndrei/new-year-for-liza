@@ -15,3 +15,32 @@
 @media(max-width:800px){.hero{grid-template-columns:1fr;min-height:auto;padding:125px 0 75px;gap:5px}.hero-copy{max-width:620px}.hero-art{height:430px;max-width:500px;width:100%;margin:-5px auto 0;transform:scale(.92)}.scroll-hint{bottom:15px}.countdown{grid-template-columns:1fr;padding:30px 22px}.timer{justify-content:center;margin-top:10px;gap:8px}.timer div{min-width:48px}.timer strong{font-size:27px}.countdown-foot{grid-column:auto}.intro{padding:110px 4% 125px}.note-stamp{right:4%;bottom:12px;width:75px;height:75px;font-size:8px}.gift-grid{grid-template-columns:repeat(2,1fr)}.gift-card{min-height:210px}.distance{grid-template-columns:1fr;gap:35px;padding:70px 6%;text-align:center}.distance-orbit{margin:auto;width:170px;height:170px}.mini-game{padding:110px 0}.final-section{padding:65px 20px 80px;margin-bottom:65px}}
 @media(max-width:420px){.section{width:calc(100% - 34px)}.topbar{padding:0 18px}.hero{padding-top:115px}h1{font-size:57px}.hero-art{height:365px;transform:scale(.82);transform-origin:top center;margin-bottom:-55px;width:120%;margin-left:-10%}.hero-lead{font-size:13px}.countdown{padding:25px 15px}.timer{gap:5px}.timer div{min-width:42px}.timer strong{font-size:23px}.timer span{font-size:8px}.gift-grid{gap:10px}.gift-card{min-height:190px;padding:18px 7px}.gift-card strong{font-size:11px}.box-illustration{transform:scale(.9)}.section-heading{margin-bottom:35px}.intro-text{font-size:14px}.modal-card{padding:42px 22px 28px}.modal-card h2{font-size:29px}footer{font-size:8px;gap:7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+
+/* Новые интерактивные секции */
+.discovery-section{padding:105px 0 125px}
+.panel{border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#ffffff0a,#ffffff03);padding:26px}
+.heart-hunt{margin:0 0 18px;position:relative;overflow:hidden}
+.discovery-heading{display:flex;align-items:center;gap:15px}
+.discovery-heading h3,.panel h3{font-family:var(--serif);font-size:clamp(23px,3vw,31px);font-weight:500;margin:2px 0 0}
+.discovery-heading .eyebrow,.panel .eyebrow{margin:0}
+.discovery-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:16px;background:#ff8eb61b;color:var(--pink);font-size:26px}
+.heart-counter{margin-left:auto;color:var(--gold);font-size:15px;white-space:nowrap}
+.heart-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:24px 0 12px}
+.hidden-heart{min-height:84px;border:1px dashed #ff9fbd66;border-radius:17px;background:#ff8eb60b;color:#ff8eb6;font-size:30px;cursor:pointer;transition:transform .2s,background .2s,border-color .2s}
+.hidden-heart:hover{transform:translateY(-4px);background:#ff8eb61b;border-color:var(--pink)}
+.hidden-heart small{display:block;font-size:11px;color:#cda8bb;margin-top:3px}
+.hidden-heart.found{background:#ff8eb625;border-style:solid;border-color:var(--pink);box-shadow:0 0 24px #ff8eb622}
+.heart-message,.date-result{color:#f1c8d9;line-height:1.75;font-size:13px;margin:14px 0 0;min-height:24px}
+.discovery-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:18px}
+.capsule-panel,.date-panel{min-height:100%}
+.capsule-panel .discovery-icon,.date-panel .discovery-icon{margin-bottom:20px}
+.capsule-panel h3,.date-panel h3{margin:9px 0}
+.capsule-panel .outline-btn{margin-top:18px;width:100%;font-size:12px;padding:13px}
+.outline-btn:disabled{opacity:.55;cursor:not-allowed;filter:grayscale(.4)}
+.date-choices{display:grid;gap:8px;margin-top:17px}
+.date-choices button{border:1px solid var(--line);border-radius:13px;background:#ffffff08;color:#f4dce8;padding:12px 14px;text-align:left;cursor:pointer;transition:.2s}
+.date-choices button:hover,.date-choices button.selected{border-color:#ff9fbd99;background:#ff8eb618}
+.date-result strong{display:block;color:var(--gold);font-family:var(--serif);font-size:18px;margin-bottom:5px}
+@media(max-width:700px){.discovery-section{padding:80px 0}.discovery-grid{grid-template-columns:1fr}.panel{padding:21px}.heart-grid{gap:7px}.hidden-heart{min-height:68px;font-size:25px}}
+@media(max-width:380px){.discovery-heading{gap:9px}.discovery-icon{width:42px;height:42px;flex-basis:42px}.heart-counter{font-size:12px}.heart-grid{gap:5px}.hidden-heart{min-height:58px}}
