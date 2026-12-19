@@ -13,6 +13,8 @@
 - `styles.css` — дизайн, адаптивность и анимации.
 - `script.js` — подарки, письма, таймер, снег, мини-игра, сердечки, капсула времени, сценарий свидания и генератор открытки.
 - `assets/christmas-tree.webp` — праздничная иллюстрация.
+- `assets/og-image.jpg` — картинка для превью ссылки в мессенджерах (1200×630).
+- `assets/icon-*.png`, `assets/apple-touch-icon.png`, `assets/favicon.svg` — иконки сайта.
 - `.github/workflows/pages.yml` — публикация GitHub Pages.
 
 ## Возможности
@@ -33,4 +35,4 @@
 ## Публикация
 GitHub → Settings → Pages → Source: **GitHub Actions**.
 После успешного workflow сайт публикуется по адресу:
-https://kyklinandrei.github.io/new-year-for-liza./
+https://kyklinandrei.github.io/new-year-for-liza/
