@@ -144,6 +144,60 @@
       </div>
     </section>
 
+
+    <section class="section postcard-section reveal" id="postcard">
+      <div class="section-heading">
+        <p class="eyebrow">задание № 4 · сделай сама</p>
+        <h2>Открытка,<br><em>которую ты создала</em></h2>
+        <p class="muted">Выбери настроение, пожелание и украшение. Я соберу для тебя маленькую открытку. Её можно сохранить на телефон или отправить близким.</p>
+      </div>
+      <div class="postcard-builder">
+        <div class="postcard-controls">
+          <label class="postcard-field">Настроение открытки
+            <select id="cardTheme">
+              <option value="rose">Розовое сияние 🌸</option>
+              <option value="gold">Золотая сказка ✨</option>
+              <option value="berry">Ягодный праздник 🍓</option>
+            </select>
+          </label>
+          <label class="postcard-field">Пожелание
+            <select id="cardWish">
+              <option value="Пусть каждый день нового года приносит радость, улыбки и маленькие чудеса!">Больше радости и чудес</option>
+              <option value="Пусть мечты становятся планами, а планы — счастливыми воспоминаниями!">Смелых мечтаний</option>
+              <option value="Пусть рядом всегда будут тепло, забота и люди, с которыми можно быть собой!">Тепла и заботы</option>
+              <option value="Пусть впереди ждёт много ярких встреч, уютных вечеров и счастливых моментов!">Ярких встреч</option>
+            </select>
+          </label>
+          <label class="postcard-field">Украшение
+            <select id="cardDecor">
+              <option value="♥">Сердечки ♥</option>
+              <option value="✦">Звёздочки ✦</option>
+              <option value="❄">Снежинки ❄</option>
+            </select>
+          </label>
+          <label class="postcard-field">Подпись
+            <input id="cardSignature" type="text" maxlength="28" value="С теплом, Лизочка" autocomplete="off">
+          </label>
+          <button class="primary-btn postcard-create" id="makeCardBtn" type="button">Создать открытку ✨</button>
+          <p class="postcard-hint" id="postcardStatus" aria-live="polite">Сначала выбери оформление — а потом нажми на кнопку.</p>
+        </div>
+        <div class="postcard-preview-wrap">
+          <div class="postcard-preview" id="postcardPreview">
+            <div class="preview-sparkles" aria-hidden="true">✦　♥　✧</div>
+            <p>С НОВЫМ 2027 ГОДОМ</p>
+            <div class="preview-big-heart" aria-hidden="true">♥</div>
+            <h3>Пусть сбывается<br>самое хорошее</h3>
+            <span>Маленькие чудеса уже рядом</span>
+            <small>С теплом, Лизочка</small>
+          </div>
+          <div class="postcard-actions">
+            <button class="outline-btn" id="downloadCardBtn" type="button" disabled>Сохранить на телефон ↓</button>
+            <button class="outline-btn" id="shareCardBtn" type="button" disabled>Поделиться ↗</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section final-section reveal" id="final">
       <div class="final-sparkle" aria-hidden="true">✧</div>
       <p class="eyebrow">и кое-что напоследок</p>
