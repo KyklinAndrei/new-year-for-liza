@@ -96,6 +96,54 @@
       <p class="game-result" id="gameResult" aria-live="polite"></p>
     </section>
 
+
+    <section class="section discovery-section reveal" id="discoveries">
+      <div class="section-heading">
+        <p class="eyebrow">три новых секретных уголка</p>
+        <h2>Здесь спряталось ещё<br><em>немного волшебства</em></h2>
+        <p class="muted">Исследуй этот раздел, собирай сердечки и открывай маленькие сюрпризы.</p>
+      </div>
+
+      <div class="heart-hunt panel">
+        <div class="discovery-heading">
+          <span class="discovery-icon">♥</span>
+          <div><p class="eyebrow">задание № 1</p><h3>Охота за сердечками</h3></div>
+          <strong class="heart-counter" id="heartCounter">0 / 5</strong>
+        </div>
+        <p class="muted">Найди все пять сердечек. Они немного хитрые, но ты хитрее. 😁</p>
+        <div class="heart-grid" id="heartGrid">
+          <button class="hidden-heart" type="button" data-heart="0" aria-label="Найти сердечко 1">♥<small>?</small></button>
+          <button class="hidden-heart" type="button" data-heart="1" aria-label="Найти сердечко 2">♥<small>?</small></button>
+          <button class="hidden-heart" type="button" data-heart="2" aria-label="Найти сердечко 3">♥<small>?</small></button>
+          <button class="hidden-heart" type="button" data-heart="3" aria-label="Найти сердечко 4">♥<small>?</small></button>
+          <button class="hidden-heart" type="button" data-heart="4" aria-label="Найти сердечко 5">♥<small>?</small></button>
+        </div>
+        <p class="heart-message" id="heartMessage" aria-live="polite">Подсказка: они все прямо перед тобой. ✨</p>
+      </div>
+
+      <div class="discovery-grid">
+        <article class="panel capsule-panel">
+          <span class="discovery-icon">⌛</span>
+          <p class="eyebrow">задание № 2 · капсула времени</p>
+          <h3>Послание для 2027 года</h3>
+          <p class="muted">Внутри — пожелание на новый год и маленькое напоминание о том, что ты очень дорога мне.</p>
+          <button class="outline-btn" id="capsuleBtn" type="button" disabled>Сначала найди 5 сердечек 🔒</button>
+        </article>
+        <article class="panel date-panel">
+          <span class="discovery-icon">✧</span>
+          <p class="eyebrow">задание № 3 · мечтаем о встрече</p>
+          <h3>Наше будущее свидание</h3>
+          <p class="muted">Выбери настроение, а я соберу маленький сценарий нашей воображаемой встречи.</p>
+          <div class="date-choices">
+            <button type="button" data-date="walk">Прогулка под огоньками ✨</button>
+            <button type="button" data-date="cafe">Уютное кафе и разговоры ☕</button>
+            <button type="button" data-date="movie">Фильм, плед и вкусняшки 🍿</button>
+          </div>
+          <p class="date-result" id="dateResult" aria-live="polite">Выбери один вариант — и увидишь, каким может быть этот вечер. ❤️</p>
+        </article>
+      </div>
+    </section>
+
     <section class="section final-section reveal" id="final">
       <div class="final-sparkle" aria-hidden="true">✧</div>
       <p class="eyebrow">и кое-что напоследок</p>
