@@ -91,34 +91,70 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-// Музыка запускается только после явного нажатия посетителя.
-const audio = $("#bgMusic");
+// Оригинальная мелодия с колокольчиками синтезируется прямо в браузере.
+// Не нужны внешние аудиофайлы или музыкальные сервисы.
 const soundToggle = $("#soundToggle");
 let musicOn = false;
+let musicContext = null;
+let musicTimer = null;
+let noteIndex = 0;
+const melody = [659.25, 783.99, 987.77, 783.99, 659.25, 523.25, 587.33, 659.25, 783.99, 880, 987.77, 880, 783.99, 659.25, 587.33, 523.25];
+function playBell(frequency, startAt) {
+  if (!musicContext) return;
+  const master = musicContext.createGain();
+  master.gain.setValueAtTime(0.0001, startAt);
+  master.gain.exponentialRampToValueAtTime(0.12, startAt + 0.018);
+  master.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.72);
+  master.connect(musicContext.destination);
+  [1, 2.01, 3.92].forEach((partial, index) => {
+    const oscillator = musicContext.createOscillator();
+    const partialGain = musicContext.createGain();
+    oscillator.type = index === 0 ? "sine" : "triangle";
+    oscillator.frequency.value = frequency * partial;
+    partialGain.gain.value = index === 0 ? 1 : (index === 1 ? 0.22 : 0.08);
+    oscillator.connect(partialGain);
+    partialGain.connect(master);
+    oscillator.start(startAt);
+    oscillator.stop(startAt + 0.76);
+  });
+}
 async function startMusic() {
   try {
-    await audio.play();
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) throw new Error("Web Audio is not supported");
+    if (!musicContext) musicContext = new AudioContextClass();
+    await musicContext.resume();
+    if (musicTimer) window.clearInterval(musicTimer);
+    noteIndex = 0;
+    playBell(melody[noteIndex++], musicContext.currentTime + 0.03);
+    musicTimer = window.setInterval(() => {
+      if (!musicContext || musicContext.state !== "running") return;
+      playBell(melody[noteIndex % melody.length], musicContext.currentTime + 0.02);
+      noteIndex += 1;
+    }, 360);
     musicOn = true;
     soundToggle.setAttribute("aria-pressed", "true");
     soundToggle.setAttribute("aria-label", "Выключить музыку");
     $("#soundLabel").textContent = "Музыка включена";
   } catch (error) {
-    $("#soundLabel").textContent = "Нажми для музыки";
+    $("#soundLabel").textContent = "Музыка недоступна";
   }
 }
-soundToggle.addEventListener("click", async () => {
-  if (musicOn) {
-    audio.pause();
-    musicOn = false;
-    soundToggle.setAttribute("aria-pressed", "false");
-    soundToggle.setAttribute("aria-label", "Включить музыку");
-    $("#soundLabel").textContent = "Музыка";
-  } else {
-    await startMusic();
-  }
+async function stopMusic() {
+  if (musicTimer) window.clearInterval(musicTimer);
+  musicTimer = null;
+  musicOn = false;
+  if (musicContext && musicContext.state === "running") await musicContext.suspend();
+  soundToggle.setAttribute("aria-pressed", "false");
+  soundToggle.setAttribute("aria-label", "Включить музыку");
+  $("#soundLabel").textContent = "Музыка";
+}
+soundToggle.addEventListener("click", () => {
+  if (musicOn) stopMusic();
+  else startMusic();
 });
 $("#startBtn").addEventListener("click", () => {
-  startMusic();
+  if (!musicOn) startMusic();
   $("#gifts").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 });
 
