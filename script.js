@@ -199,6 +199,117 @@ $("[data-date]").forEach((button) => {
   });
 });
 
+// Конструктор открытки. Рисунок создаётся локально и не отправляется на сервер.
+const cardThemes = {
+  rose: { background: ["#3c1736", "#a83f69"], accent: "#ffd6e5", glow: "#ff8db8" },
+  gold: { background: ["#281b35", "#9b713b"], accent: "#fff0bc", glow: "#ffd58b" },
+  berry: { background: ["#35152c", "#9f3157"], accent: "#ffe0e8", glow: "#ff789f" }
+};
+let postcardBlob = null;
+let postcardUrl = null;
+function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
+  const words = text.split(" ");
+  let line = "";
+  const lines = [];
+  for (const word of words) {
+    const test = line ? line + " " + word : word;
+    if (ctx.measureText(test).width > maxWidth && line) {
+      lines.push(line);
+      line = word;
+    } else line = test;
+  }
+  if (line) lines.push(line);
+  lines.forEach((item, index) => ctx.fillText(item, x, y + index * lineHeight));
+  return lines.length;
+}
+function createPostcard() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1080;
+  canvas.height = 1350;
+  const ctx = canvas.getContext("2d");
+  const theme = cardThemes[$("#cardTheme").value] || cardThemes.rose;
+  const wish = $("#cardWish").value;
+  const decor = $("#cardDecor").value;
+  const signature = $("#cardSignature").value.trim() || "С теплом";
+  const gradient = ctx.createLinearGradient(0, 0, 1080, 1350);
+  gradient.addColorStop(0, theme.background[0]);
+  gradient.addColorStop(1, theme.background[1]);
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, 1080, 1350);
+  const glow = ctx.createRadialGradient(540, 440, 30, 540, 440, 650);
+  glow.addColorStop(0, theme.glow + "55");
+  glow.addColorStop(1, theme.glow + "00");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, 1080, 1350);
+  ctx.strokeStyle = theme.accent + "88";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(48, 48, 984, 1254);
+  ctx.strokeStyle = theme.accent + "55";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(68, 68, 944, 1214);
+  ctx.textAlign = "center";
+  ctx.fillStyle = theme.accent;
+  ctx.font = "700 30px system-ui, sans-serif";
+  ctx.letterSpacing = "9px";
+  ctx.fillText("С НОВЫМ 2027 ГОДОМ", 540, 220);
+  ctx.letterSpacing = "0px";
+  ctx.font = "110px Georgia, serif";
+  ctx.shadowColor = theme.glow;
+  ctx.shadowBlur = 35;
+  ctx.fillText(decor, 540, 440);
+  ctx.shadowBlur = 0;
+  ctx.font = "600 72px Georgia, serif";
+  ctx.fillText("Пусть сбывается", 540, 620);
+  ctx.fillText("самое хорошее", 540, 710);
+  ctx.fillStyle = "#fff8fb";
+  ctx.font = "38px system-ui, sans-serif";
+  drawWrappedText(ctx, wish, 540, 850, 790, 58);
+  ctx.fillStyle = theme.accent;
+  ctx.font = "italic 42px Georgia, serif";
+  ctx.fillText(signature, 540, 1110);
+  ctx.font = "28px system-ui, sans-serif";
+  ctx.fillText("♥   ✦   ♥", 540, 1205);
+  canvas.toBlob((blob) => {
+    if (!blob) {
+      $("#postcardStatus").textContent = "Не получилось создать изображение. Попробуй ещё раз.";
+      return;
+    }
+    postcardBlob = blob;
+    if (postcardUrl) URL.revokeObjectURL(postcardUrl);
+    postcardUrl = URL.createObjectURL(blob);
+    $("#postcardPreview").style.backgroundImage = "url('" + postcardUrl + "')";
+    $("#postcardPreview").classList.add("has-image");
+    $("#downloadCardBtn").disabled = false;
+    $("#shareCardBtn").disabled = false;
+    $("#postcardStatus").textContent = "Готово! Открытка создана. Сохрани её или поделись. 💗";
+  }, "image/png");
+}
+$("#makeCardBtn").addEventListener("click", createPostcard);
+$("#downloadCardBtn").addEventListener("click", () => {
+  if (!postcardUrl) return;
+  const link = document.createElement("a");
+  link.href = postcardUrl;
+  link.download = "otkrytka-dlya-lizy-2027.png";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  $("#postcardStatus").textContent = "Открытка сохранена. Проверь загрузки или галерею телефона. ❤️";
+});
+$("#shareCardBtn").addEventListener("click", async () => {
+  if (!postcardBlob) return;
+  const file = new File([postcardBlob], "otkrytka-dlya-lizy-2027.png", { type: "image/png" });
+  if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+    try {
+      await navigator.share({ title: "Новогодняя открытка", text: "Сделано с теплом ❤️", files: [file] });
+      $("#postcardStatus").textContent = "Открытка отправлена через меню «Поделиться».";
+    } catch (error) {
+      if (error.name !== "AbortError") $("#postcardStatus").textContent = "Не удалось открыть меню отправки. Попробуй сохранить открытку.";
+    }
+  } else {
+    $("#postcardStatus").textContent = "На этом устройстве отправка файла недоступна. Сохрани открытку и отправь её из галереи.";
+  }
+});
+
 // Плавное появление блоков, с отключением при reduced motion.
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if ("IntersectionObserver" in window && !reduceMotion) {
