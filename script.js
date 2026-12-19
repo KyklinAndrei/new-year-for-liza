@@ -140,6 +140,65 @@ $$('[data-answer]').forEach((button) => button.addEventListener("click", () => {
   }
 }));
 
+// Новые секреты: пять сердечек, капсула времени и сценарий свидания.
+const heartMessages = [
+  "Нашла первое! Пусть сегодня у тебя будет хотя бы пять причин улыбнуться. ❤️",
+  "Второе сердечко твоё. Напоминаю: твой смех — одна из моих любимых мелодий.",
+  "Третье найдено! Даже на расстоянии можно отправить очень крепкое объятие. 🤗",
+  "Четвёртое! Желаю тебе в новом году побольше поводов собой гордиться.",
+  "Пятое сердечко найдено! Ты прошла охоту. Теперь капсула времени открыта! 🎁"
+];
+const foundHearts = new Set();
+$("[data-heart]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const index = Number(button.dataset.heart);
+    if (foundHearts.has(index)) return;
+    foundHearts.add(index);
+    button.classList.add("found");
+    button.disabled = true;
+    $("small", button).textContent = "♥";
+    $("#heartCounter").textContent = foundHearts.size + " / 5";
+    $("#heartMessage").textContent = heartMessages[index];
+    launchHearts();
+    if (foundHearts.size === 5) {
+      $("#capsuleBtn").disabled = false;
+      $("#capsuleBtn").textContent = "Открыть капсулу времени ♥";
+    }
+  });
+});
+$("#capsuleBtn").addEventListener("click", () => {
+  if (foundHearts.size !== 5) return;
+  $("#modalIcon").textContent = "⌛";
+  $("#modalEyebrow").textContent = "капсула времени · 2027";
+  modalTitle.textContent = "Открой это пожелание в новом году";
+  modalText.innerHTML = "<p>Лизочка, пусть 2027 год будет к тебе добрым. Желаю тебе смелости мечтать, сил добиваться своего и побольше дней, в которых ты чувствуешь себя счастливой.</p><p>Пусть рядом будут люди, с которыми можно смеяться от души, делиться важным и оставаться собой. А я очень хочу, чтобы в этом году у нас стало больше настоящих встреч, тёплых объятий и общих счастливых моментов.</p><p>Если ты читаешь это, знай: я верю, что впереди у нас ещё много хорошего. С любовью и обнимашками. ❤️</p>";
+  $("#modalNext").textContent = "Сохраню это в сердце ♥";
+  $("#modalNext").onclick = closeModal;
+  showModal();
+  launchHearts();
+});
+const dateScenarios = {
+  walk: {
+    title: "Прогулка под огоньками ✨",
+    text: "Представь: мы наконец рядом, вокруг мерцают огоньки, мы гуляем без спешки, смеёмся над всякими мелочами и выбираем самую красивую праздничную улицу. А в конце — долгое-долгое объятие."
+  },
+  cafe: {
+    title: "Уютное кафе и разговоры ☕",
+    text: "Мы выбираем уютный столик, берём что-нибудь вкусное и болтаем обо всём подряд. Никаких километров между нами и никаких «плохо слышно» — только ты, я и разговор, который совсем не хочется заканчивать."
+  },
+  movie: {
+    title: "Фильм, плед и вкусняшки 🍿",
+    text: "Устраиваем самый уютный вечер: выбираем фильм, запасаемся вкусняшками и спорим, кто выбирает следующую историю. Можно даже уснуть раньше финала — но только если рядом тепло и спокойно."
+  }
+};
+$("[data-date]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const scenario = dateScenarios[button.dataset.date];
+    $("#dateResult").innerHTML = "<strong>" + scenario.title + "</strong><br>" + scenario.text;
+    $("[data-date]").forEach((choice) => choice.classList.toggle("selected", choice === button));
+  });
+});
+
 // Плавное появление блоков, с отключением при reduced motion.
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if ("IntersectionObserver" in window && !reduceMotion) {
