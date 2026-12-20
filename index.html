@@ -25,10 +25,11 @@
   <meta name="color-scheme" content="dark">
   <link rel="manifest" href="site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="Для Лизочки">
-  <link rel="preload" href="assets/christmas-tree.webp" as="image" type="image/webp">
+  <link rel="preload" href="assets/tree.svg" as="image" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <canvas id="snow" aria-hidden="true"></canvas>
   <div class="ambient-layer" aria-hidden="true"><div class="ambient ambient--one"></div><div class="ambient ambient--two"></div></div>
   <header class="topbar">
@@ -43,12 +44,12 @@
         <p class="eyebrow"><i></i> маленькое приключение только для тебя</p>
         <h1>Солнышко,<br><em>это всё</em><br>для тебя.</h1>
         <p class="hero-lead">Я собрал здесь немного праздничного волшебства: письма, маленькие задания, подарки и секрет, который я оставил напоследок. Не спеши, котёнок. Этот вечер — твой. ❤️</p>
-        <div class="hero-actions"><button class="btn btn-primary" id="startBtn" type="button">Начать приключение <span>→</span></button><span class="hero-time">≈ 10 минут · без музыки</span></div>
+        <div class="hero-actions"><button class="btn btn-primary" id="startBtn" type="button">Начать приключение <span>→</span></button></div>
         <div class="hero-signature"><span class="signature-line"></span> с теплом, даже на расстоянии</div>
       </div>
       <div class="hero-visual">
         <div class="hero-halo"></div><div class="hero-orbit orbit-a">✦</div><div class="hero-orbit orbit-b">♥</div><div class="hero-orbit orbit-c">✧</div>
-        <img src="assets/christmas-tree.webp" class="hero-tree" alt="Нарядная ёлка с красными, розовыми и золотыми украшениями и подарками" width="256" height="384" fetchpriority="high">
+        <img src="assets/tree.svg" class="hero-tree" alt="Нарядная ёлка с гирляндами, шарами, бантиками и подарками" width="400" height="560" fetchpriority="high">
         <div class="tree-caption"><span>НОВОГОДНЯЯ ИСТОРИЯ</span><b>маленькое чудо начинается</b><span>♥</span></div>
       </div>
       <a class="scroll-cue" href="#countdown"><span>Листай, я всё приготовил</span><b>↓</b></a>
@@ -110,7 +111,15 @@
     <section class="section hunt-section reveal" id="hunt">
       <div class="section-kicker"><span>05</span><span>секретная охота</span><span class="kicker-rule"></span></div>
       <div class="section-heading"><p class="eyebrow">пять сердечек спрятались здесь</p><h2>Найдёшь все —<br><em>получишь ключ.</em></h2><p>Они притворяются обычными украшениями. Нажми на каждое, чтобы собрать коллекцию.</p></div>
-      <div class="hunt-panel"><div class="hunt-top"><div><span class="eyebrow">коллекция Лизы</span><h3>Сердечки для тебя</h3></div><strong id="heartCounter">0 <small>/ 5</small></strong></div><div class="heart-grid"><button class="hunt-heart" data-heart="3" type="button" aria-label="Сердечко номер 4">♥<small>?</small></button><button class="hunt-heart" data-heart="4" type="button" aria-label="Сердечко номер 5">♥<small>?</small></button></div><p class="hunt-message" id="heartMessage" aria-live="polite">Найди все пять сердечек — три спрятаны в предыдущих разделах, ещё два ждут здесь. ✨</p><div class="hunt-meter"><span id="huntMeter"></span></div></div>
+      <div class="hunt-panel"><div class="hunt-top"><div><span class="eyebrow">коллекция Лизы</span><h3>Сердечки для тебя</h3></div><strong id="heartCounter">0 <small>/ 5</small></strong></div><div class="heart-grid"><button class="hunt-heart" data-heart="3" type="button" aria-label="Сердечко номер 4">♥<small>?</small></button><button class="hunt-heart" data-heart="4" type="button" aria-label="Сердечко номер 5">♥<small>?</small></button></div><p class="hunt-message" id="heartMessage" aria-live="polite">Найди все пять сердечек — три спрятаны в предыдущих разделах, ещё два ждут здесь. ✨</p><div class="hunt-meter"><span id="huntMeter"></span></div>
+        <ul class="hunt-hints" id="huntHints">
+          <li data-hint="0"><i>♥</i><span>Сердечко 1 — в самом начале, рядом с письмами «Несколько слов тебе»</span><button type="button" data-goto="0">Показать</button></li>
+          <li data-hint="1"><i>♥</i><span>Сердечко 2 — в «Нашей маленькой истории»</span><button type="button" data-goto="1">Показать</button></li>
+          <li data-hint="2"><i>♥</i><span>Сердечко 3 — под коробочками с подарками</span><button type="button" data-goto="2">Показать</button></li>
+          <li data-hint="3"><i>♥</i><span>Сердечко 4 — здесь, в рамочке с «?»</span><button type="button" data-goto="3">Показать</button></li>
+          <li data-hint="4"><i>♥</i><span>Сердечко 5 — тоже здесь, рядом с четвёртым</span><button type="button" data-goto="4">Показать</button></li>
+        </ul>
+        <button class="btn btn-outline hunt-help" id="huntHelp" type="button">Подскажи следующее сердечко ✨</button></div>
       
     </section>
 
@@ -141,6 +150,8 @@
   <div class="modal" id="giftModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
     <div class="modal-backdrop" data-close></div><div class="modal-card" tabindex="-1"><button class="modal-close" type="button" aria-label="Закрыть" data-close>×</button><div class="modal-icon" id="modalIcon">♥</div><p class="eyebrow" id="modalEyebrow">маленький подарок</p><h2 id="modalTitle">Для тебя</h2><div class="modal-text" id="modalText"></div><button class="btn btn-primary modal-next" id="modalNext" type="button">Мне нравится ♥</button></div>
   </div>
+  <button class="heart-fab" id="heartFab" type="button" aria-label="Найдено сердечек: 0 из 5. Нажми, чтобы я подсказал, где искать следующее"><span class="fab-heart">♥</span><b id="fabCount">0/5</b></button>
   <script src="script.js" defer></script>
+  <script src="effects.js" defer></script>
 </body>
 </html>
