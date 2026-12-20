@@ -40,52 +40,21 @@ safe(()=>{
  $$("[data-goto]").forEach(b=>b.addEventListener("click",()=>ping(Number(b.dataset.goto))));
  help.addEventListener("click",()=>{const n=nextHeart();if(n>=0)ping(n)});
  fab.addEventListener("click",()=>{const n=nextHeart();if(n>=0)ping(n)});
- const toggleFab=()=>fab.classList.toggle("is-on",window.scrollY>520);
+ let fabOn=false;const toggleFab=()=>{const on=window.scrollY>520;if(on!==fabOn){fabOn=on;fab.classList.toggle("is-on",on)}};
  addEventListener("scroll",toggleFab,{passive:true});toggleFab();
  render();
 });
 
-/* 3. Индикатор прокрутки и мягкий параллакс */
+/* 3. Индикатор прокрутки (только transform — дёшево для телефона) */
 safe(()=>{
- const bar=$("#scrollProgress"),vis=$(".hero-visual");let ticking=false;
+ const bar=$("#scrollProgress");let ticking=false;
  function update(){
   ticking=false;
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight),y=window.scrollY;
-  bar.style.setProperty("--p",Math.min(1,y/max).toFixed(4));
-  if(vis&&!reduce)vis.style.setProperty("--py",(-Math.min(y,900)*0.07).toFixed(1)+"px");
+  bar.style.transform="scaleX("+Math.min(1,y/max).toFixed(3)+")";
  }
  addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
  addEventListener("resize",update,{passive:true});update();
-});
-
-/* 4. Парящие сердечки в начале страницы */
-safe(()=>{
- if(reduce)return;const hero=$(".hero");if(!hero)return;
- const glyphs=["♥","✦","♥","✧","♥"];
- for(let i=0;i<9;i++){
-  const s=document.createElement("span");s.className="float-heart";s.setAttribute("aria-hidden","true");
-  s.textContent=glyphs[i%glyphs.length];
-  s.style.left=(6+Math.random()*88)+"%";s.style.fontSize=(12+Math.random()*16)+"px";
-  s.style.setProperty("--dur",(9+Math.random()*8).toFixed(1)+"s");
-  s.style.setProperty("--delay",(-Math.random()*14).toFixed(1)+"s");
-  s.style.setProperty("--dx",((Math.random()-.5)*90).toFixed(0)+"px");
-  hero.append(s);
- }
-});
-
-/* 5. Искорки под пальцем */
-safe(()=>{
- if(reduce)return;let last=0;
- document.addEventListener("pointerdown",e=>{
-  const now=performance.now();if(now-last<90)return;last=now;
-  for(let i=0;i<6;i++){
-   const s=document.createElement("span");s.className="tap-spark";s.textContent=i%2?"✦":"♥";
-   s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";
-   const a=Math.random()*Math.PI*2,r=26+Math.random()*38;
-   s.style.setProperty("--dx",Math.cos(a)*r+"px");s.style.setProperty("--dy",Math.sin(a)*r-14+"px");
-   document.body.append(s);setTimeout(()=>s.remove(),760);
-  }
- },{passive:true});
 });
 
 /* 6. Мягкая смена текста в динамических блоках и «тик» секунд */
