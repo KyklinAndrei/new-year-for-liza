@@ -176,3 +176,16 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
  .float-heart,.tap-spark,.heart-fab .fab-heart,.gift-box,.story-moon,.story-star,.capsule-star,.story-heart,.envelope,.btn-primary:after{animation:none!important}
  h1 em,h2 em{animation:none!important}
 }
+
+/* ===== Открытка: скрыта до создания ===== */
+.postcard-stage.is-empty>:not(.postcard-placeholder){display:none}
+.postcard-stage:not(.is-empty)>.postcard-placeholder{display:none}
+.postcard-placeholder{width:min(100%,330px);aspect-ratio:4/5;display:grid;place-content:center;justify-items:center;gap:12px;padding:26px;text-align:center;border:1.5px dashed #ffbad077;border-radius:20px;background:radial-gradient(circle at 50% 32%,#4b2142 0,#1f1020 72%);color:#e8c9d8}
+.postcard-placeholder .ph-icon{font-size:56px;color:var(--gold);text-shadow:0 0 28px #ffcf75aa;animation:envBob 3.4s ease-in-out infinite}
+.postcard-placeholder b{font:italic 22px/1.25 var(--serif);color:var(--cream)}
+.postcard-placeholder small{font-size:12px;line-height:1.6;color:#c4a9b8;max-width:230px}
+@keyframes cardIn{from{opacity:0;scale:.78;rotate:-5deg;translate:0 34px}}
+.postcard-preview--stars.card-reveal{animation:cardIn .9s cubic-bezier(.2,.8,.2,1) backwards}
+.postcard-preview--stars[data-theme=gold] .postcard-back{background:linear-gradient(145deg,#fff2d2,#e6b062);color:#4a3016}
+.postcard-preview--stars[data-theme=berry] .postcard-back{background:linear-gradient(145deg,#f9d6e1,#b54570);color:#4a1730}
+@media(prefers-reduced-motion:reduce){.postcard-placeholder .ph-icon{animation:none}}
