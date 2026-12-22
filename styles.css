@@ -207,3 +207,53 @@ h1 em,h2 em{animation:none!important;background:none!important;-webkit-text-fill
 .btn-primary:after{display:none}
 .gift-box,.story-moon,.story-star,.capsule-star,.story-heart,.scroll-cue b{animation:none!important}
 .gift-card .gift-box{transform:rotate(-5deg)}
+
+/* ===== Оформление: типографика, ритм, карточки (только статичные стили) ===== */
+:root{--serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;--ink-soft:#e9d6e0;--gold-soft:#f2cf98}
+/* подписи: обычный регистр, курсив вместо капса и разреженных букв */
+.eyebrow,.section-kicker,.letter-mark,.time-unit span,.postcard-controls label,.gift-index,.hunt-top .eyebrow,.star-card-kicker{text-transform:none;letter-spacing:.01em;font-family:var(--serif);font-style:italic;font-weight:500}
+.eyebrow{font-size:17px;line-height:1.4;color:var(--gold-soft);margin-bottom:14px}
+.eyebrow i{width:6px;height:6px;box-shadow:none;margin-right:10px;vertical-align:middle}
+.section-kicker{font-size:16px;color:#d9b9c9;margin-bottom:30px}
+.section-kicker>span:first-child{display:none}
+.kicker-rule{background:linear-gradient(90deg,var(--line),transparent)}
+.letter-mark{font-size:14px;opacity:.75}
+.time-unit span{font-size:13px;color:#cbb1c1}
+.postcard-controls label{font-size:14px;color:#e4cbd8}
+.gift-index{font-size:13px;color:#ffe9f1;letter-spacing:.02em}
+/* заголовки: чуть свободнее для кириллицы */
+h1{letter-spacing:-.05em;font-weight:850;line-height:1}
+h2{letter-spacing:-.045em;font-weight:800;line-height:1.06}
+h1 em,h2 em{letter-spacing:-.025em;font-weight:500}
+/* основной текст читается легче */
+.hero-lead,.story-copy>p:not(.eyebrow),.capsule-copy>p:not(.eyebrow),.postcard-desc{font-size:16px;line-height:1.75;color:var(--ink-soft)}
+.section-heading>p:last-child,.game-sub{font-size:15px;line-height:1.7;color:#d8c3cf}
+.hero-lead{max-width:30em}
+/* кнопки */
+.btn{font-size:14px;letter-spacing:.01em}
+.btn-primary{box-shadow:0 10px 28px #f34d8040,inset 0 1px 0 #fff6}
+/* карточки: тонкая светлая кромка сверху, у разных блоков разный характер */
+.countdown-wrap,.story-card,.game-panel,.capsule-section,.hunt-panel{box-shadow:0 22px 60px #08050866,inset 0 1px 0 #ffffff14}
+.countdown-wrap{border-radius:30px}
+.story-card{border-radius:34px 34px 34px 8px}
+.capsule-section{border-radius:8px 36px 36px 36px;background:radial-gradient(ellipse at 15% 20%,#5a2646 0,transparent 55%),linear-gradient(125deg,#3a1a33,#1e0f1d)}
+.game-panel{border-radius:26px}
+.gift-card{box-shadow:0 14px 34px #0a050a66,inset 0 1px 0 #ffffff1f}
+.gift-card:active{transform:scale(.985)}
+.gift-card b{font-size:15px;line-height:1.25}
+.gift-card small{font-size:12px;opacity:.85}
+.date-options button{border-radius:18px;box-shadow:inset 0 1px 0 #ffffff12}
+.letter-card{box-shadow:0 18px 40px #05030555,inset 0 1px 0 #ffffff55}
+.letter-card p{font-size:18px;line-height:1.7}
+/* отступы между блоками ровнее */
+.letter-intro{padding:110px 0 100px}
+@media(max-width:700px){
+  .eyebrow{font-size:16px}
+  h1{font-size:clamp(46px,14.2vw,60px)}
+  h2{font-size:clamp(34px,10vw,44px)}
+  .hero-lead,.story-copy>p:not(.eyebrow),.capsule-copy>p:not(.eyebrow),.postcard-desc{font-size:15.5px}
+  .letter-intro{padding:84px 0 76px}
+  .story-card{border-radius:28px 28px 28px 8px}
+}
+/* подпись-«кикер» дублировала заголовок блока */
+.section-kicker{display:none}
