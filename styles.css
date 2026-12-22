@@ -310,3 +310,126 @@ body{background:radial-gradient(ellipse at 50% -8%,#a2487a 0,transparent 48%),li
 .time-unit span,.hero-time,.scroll-cue,.countdown-intro p:last-child{color:#e6d0dc}
 .hero-signature,.countdown-note{color:#f0d9e5}
 footer{color:#e9d3df}
+
+/* =====================================================================
+   Тема «Посылка с почты»: бумага, крафт, марки и штемпели на хвойном фоне
+   (только статичные стили, без фильтров и бесконечных анимаций)
+   ===================================================================== */
+:root{--pine:#123a2e;--pine-d:#0c271f;--paper:#f7ecd9;--paper-2:#efdcbd;--kraft:#cda46d;--kraft-d:#a97f47;--ink:#35211a;--ink-soft:#6a4a3b;--red:#c43d34;--red-d:#8f2620;--blue:#2f6fb5;--gold:#e0ae52;--pink:#ff9cb8;--line:rgba(247,236,217,.28);--serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif}
+body{background:
+ repeating-linear-gradient(45deg,#ffffff07 0 2px,transparent 2px 22px),
+ radial-gradient(ellipse at 50% 0,#1f5a47 0,transparent 55%),
+ linear-gradient(180deg,#14402f,#0f3025 60%,#0b2820);color:var(--paper)}
+.ambient,.ambient-layer{display:none}
+/* заголовки: цельный засечный шрифт, без «одно слово курсивом другим цветом» */
+h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.015em;line-height:1.1}
+h1 em,h2 em{font-style:normal!important;font-family:inherit!important;font-weight:inherit!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;letter-spacing:inherit!important}
+h1{font-size:clamp(46px,12.4vw,84px);color:var(--paper)}
+h1 em{color:var(--gold)!important;-webkit-text-fill-color:var(--gold)!important}
+h2{font-size:clamp(32px,8.6vw,54px)}
+.eyebrow{color:var(--gold);font-size:16px}
+.hero-lead,.section-heading>p:last-child{color:#f1e4cc}
+.brand span{color:var(--gold)}
+/* кнопки: плотные, с «ступенькой» вместо мягкого свечения */
+.btn{border-radius:12px;font-weight:800;letter-spacing:.02em}
+.btn-primary{background:var(--red);color:#fff7ec;box-shadow:0 4px 0 var(--red-d);border:0}
+.btn-primary:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 5px 0 var(--red-d)}
+.btn-primary:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--red-d)}
+.btn-outline{border:2px solid var(--paper);color:var(--paper);border-radius:12px}
+.btn-text{color:var(--gold)}
+/* общий вид бумажных блоков */
+.countdown-wrap,.story-card,.game-panel,.promise-section,.capsule-section,.hunt-panel,.date-result,.modal-card{
+ background:var(--paper)!important;color:var(--ink);border:0!important;border-radius:6px!important;
+ box-shadow:7px 7px 0 rgba(4,20,14,.45)!important}
+.countdown-wrap:after,.story-card:after,.game-panel:after,.promise-section:after,.capsule-section:after,.hunt-panel:after,.date-result:after{content:"";position:absolute;inset:9px;border:2px dashed rgba(196,61,52,.38);border-radius:3px;pointer-events:none}
+.countdown-wrap :is(h2,h3,p,span,small,strong,li,b,div),.story-copy :is(h2,h3,p,span,small,li,b),.game-panel :is(h2,p,span),.promise-section :is(h2,p,span,b),.capsule-copy :is(h2,p),.hunt-panel :is(h3,p,li,span,strong,small),.date-result :is(h3,p,span),.modal-card :is(h3,p,span,small){color:var(--ink)!important;-webkit-text-fill-color:currentColor}
+.countdown-wrap .eyebrow,.story-copy .eyebrow,.game-panel .eyebrow,.promise-section .eyebrow,.capsule-copy .eyebrow,.hunt-panel .eyebrow,.date-result .eyebrow,.modal-card .eyebrow{color:var(--red)!important}
+.story-copy>p:not(.eyebrow),.capsule-copy>p:not(.eyebrow){color:var(--ink-soft)!important}
+.story-foot,.game-result,.countdown-note{color:var(--red-d)!important}
+/* отсчёт — как билет */
+.countdown-wrap{border-radius:6px;padding:34px 28px 28px;transform:rotate(-.6deg)}
+.countdown-wrap:before{left:0!important;right:0!important;top:0!important;height:10px!important;border-radius:6px 6px 0 0!important;background:repeating-linear-gradient(135deg,var(--red) 0 14px,var(--paper) 14px 22px,var(--blue) 22px 36px,var(--paper) 36px 44px)!important}
+.time-unit strong{font-family:var(--serif);font-weight:700;letter-spacing:0;color:var(--ink)!important;background:#fff8ea;border:2px solid var(--kraft);border-radius:4px;padding:6px 2px}
+.time-unit span{color:var(--ink-soft)!important}
+.timer>b{color:var(--red)!important}
+.countdown-note{border-top:2px dashed rgba(196,61,52,.35)}
+/* письма — линованная бумага */
+.letter-card{border-radius:3px;box-shadow:5px 5px 0 rgba(4,20,14,.4)!important;color:var(--ink)}
+.letter-card--pink{background:repeating-linear-gradient(180deg,transparent 0 31px,#d9a0a8 31px 32px),#f9dfd9!important}
+.letter-card--cream{background:repeating-linear-gradient(180deg,transparent 0 31px,#cdb590 31px 32px),#f7ecd9!important}
+.letter-card p{font-size:18px;line-height:32px;color:var(--ink)!important;margin:12px 0}
+.letter-mark{color:var(--red)!important;opacity:1}
+.letter-sign{color:var(--ink-soft)!important}
+.letter-card:before{content:"";position:absolute}
+.letter-layout h2{color:var(--paper)}
+/* история */
+.story-card{overflow:visible}
+.story-art{background:radial-gradient(circle at 50% 40%,#f3c978 0,#d98c4b 42%,#8f3e3a 80%)!important;border-radius:3px;margin:16px 0 0 16px}
+/* подарки — крафтовые посылки с марками */
+.gift-card{background:var(--kraft)!important;border:0!important;border-radius:4px!important;color:var(--ink)!important;box-shadow:5px 5px 0 rgba(4,20,14,.45)!important;
+ background-image:linear-gradient(90deg,transparent calc(50% - 5px),#8a6a3c calc(50% - 5px),#8a6a3c calc(50% + 5px),transparent calc(50% + 5px)),linear-gradient(180deg,transparent 58%,rgba(120,80,30,.12))!important}
+.gift-card--rose{background-color:#d9a98b!important}.gift-card--gold{background-color:#d3ac66!important}.gift-card--berry{background-color:#c9a07a!important}.gift-card--secret{background-color:#8f9aa8!important;border:0!important}
+.gift-card strong{background:var(--paper);color:var(--ink)!important;padding:6px 9px;border-radius:2px;font-family:var(--serif);font-size:15px;box-shadow:0 2px 0 rgba(0,0,0,.2);position:relative}
+.gift-card small{color:#3b2a1c!important;opacity:1!important;font-weight:600}
+.gift-index{color:#3b2a1c!important;font-weight:700;font-style:normal;letter-spacing:.04em}
+.gift-box{background:var(--paper)!important;border:6px dotted var(--kraft)!important;border-radius:2px!important;width:70px!important;height:82px!important;box-shadow:none!important;transform:rotate(3deg)!important;display:grid!important;place-items:center}
+.gift-box i{display:none!important}
+.gift-box b{color:var(--red)!important;font-size:30px;position:static;transform:none}
+.gift-card:active{transform:scale(.985) rotate(-.4deg)}
+.gift-opened{color:var(--red-d)!important}
+.gift-progress,.hunt-message{color:#f1e4cc}
+/* обещания */
+.promise-stamp{color:var(--red)!important;border:3px double var(--red)!important;background:transparent!important}
+.promise-stamp span{color:var(--red)!important}
+.promise-list p{border-color:rgba(53,33,26,.22)!important}
+.promise-list b{color:var(--red)!important}
+/* игра */
+.game-number{color:rgba(196,61,52,.1)!important}
+.answers button{background:#fff8ea!important;border:2px solid var(--kraft)!important;color:var(--ink)!important;border-radius:6px!important;box-shadow:0 3px 0 var(--kraft-d)}
+.answers button span{background:var(--red)!important;color:#fff7ec!important;border-radius:4px!important}
+.answers button:hover{border-color:var(--red)!important}
+/* охота */
+.hunt-top h3{color:var(--ink)}
+.hunt-hints li{background:#fff8ea!important;border:2px solid var(--kraft)!important;border-radius:6px!important}
+.hunt-hints button{background:var(--red)!important;color:#fff7ec!important;border:0!important;border-radius:6px!important}
+.hunt-heart{background:#fff8ea!important;border:2px solid var(--kraft)!important}
+.hunt-meter{background:rgba(53,33,26,.15)!important}.hunt-meter span{background:var(--red)!important}
+.hunt-panel .btn-outline{color:var(--red);border-color:var(--red)}
+/* капсула — красная сургучная печать */
+.capsule-section{background:var(--paper-2)!important}
+.capsule-orbit{display:none}
+.capsule-core{width:128px!important;height:128px!important;background:radial-gradient(circle at 32% 28%,#e5584c,#b3302a 65%,#8a1f1a)!important;color:#ffe9c9!important;box-shadow:0 6px 0 rgba(0,0,0,.25),inset 0 0 0 7px rgba(255,233,201,.22)!important;border-radius:56% 44% 52% 48%/48% 56% 44% 52%!important;font-family:var(--serif);font-size:30px}
+.capsule-star{color:var(--red)!important}
+/* свидание */
+.date-options button{background:var(--paper)!important;border:0!important;color:var(--ink)!important;border-radius:5px!important;box-shadow:4px 4px 0 rgba(4,20,14,.4)}
+.date-options button :is(b,small,span,i){color:var(--ink)!important}
+.date-options button small{color:var(--ink-soft)!important}
+.date-options button.active,.date-options button[aria-pressed=true]{background:#fff3d6!important;outline:3px solid var(--red)}
+/* открытка — раздел на хвое */
+.postcard-controls label{color:var(--paper)}
+.postcard-controls select{background:#fff8ea;color:var(--ink);border:2px solid var(--kraft);border-radius:6px}
+.postcard-desc{color:#f1e4cc}
+.postcard-status{color:#e9d9bc}
+/* финал */
+.final-section{background:linear-gradient(180deg,#0c2b21,#081d17)!important;border-top:0}
+.final-section h2,.final-section p{color:var(--paper)}
+/* плавающая кнопка сердечек */
+.heart-fab{background:var(--red)!important;color:#fff7ec!important;box-shadow:0 4px 0 var(--red-d)!important;border-radius:14px!important}
+.tiny-heart{background:var(--red);border:2px solid #fff7ec99;box-shadow:0 3px 0 var(--red-d)}
+.topbar .brand,.top-link{color:var(--paper)}
+.year-chip{border:2px solid var(--gold);color:var(--gold);border-radius:4px}
+
+/* главный экран: ёлка на почтовой марке со штемпелем */
+.hero-visual{width:min(100%,360px);height:490px;margin:0 auto;background:var(--paper);border:8px dotted var(--pine-d);outline:0;border-radius:2px;box-shadow:8px 9px 0 rgba(4,20,14,.5);transform:rotate(2.2deg);padding:0;place-items:end center;overflow:visible}
+.hero-halo{position:absolute;inset:10px;width:auto;aspect-ratio:auto;border-radius:2px;background:radial-gradient(circle at 50% 38%,#2f7a60 0,#16463a 52%,#0b2a21 100%);border:2px solid var(--gold);filter:none}
+.hero-halo:before{content:"2027";position:absolute;top:10px;left:14px;font:700 28px var(--serif);color:var(--gold)}
+.hero-halo:after{content:"♥";position:absolute;top:12px;right:16px;font-size:22px;color:var(--pink)}
+.hero-tree{mix-blend-mode:normal!important;width:92%!important;height:86%!important;margin-bottom:14px;position:relative;z-index:2}
+.hero-visual:after{content:"ЛИЗОЧКЕ\A  ★ 2027 ★";white-space:pre;position:absolute;z-index:4;left:-26px;bottom:34px;width:104px;height:104px;display:grid;place-items:center;text-align:center;font:700 12px/1.5 var(--serif);letter-spacing:.08em;color:#fff1d6;border:3px double rgba(255,241,214,.9);border-radius:50%;background:rgba(12,39,31,.55);transform:rotate(-16deg)}
+.story-art{margin:14px 14px 0!important;border-radius:2px!important}
+@media(min-width:761px){.hero-visual{height:560px}}
+@media(max-width:700px){.hero-visual{margin-top:14px}}
+.countdown-wrap,.story-card,.game-panel,.promise-section,.capsule-section,.hunt-panel,.date-result{position:relative}
+.capsule-copy .btn-outline{color:var(--red);border-color:var(--red)}
+.capsule-copy .btn-outline:disabled{opacity:.7}
+@media(max-width:700px){.hero-visual:after{left:-2px;bottom:28px}}
