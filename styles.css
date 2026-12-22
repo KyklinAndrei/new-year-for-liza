@@ -257,3 +257,30 @@ h1 em,h2 em{letter-spacing:-.025em;font-weight:500}
 }
 /* подпись-«кикер» дублировала заголовок блока */
 .section-kicker{display:none}
+
+/* ===== Новогоднее настроение (статичные картинки, без фильтров) ===== */
+.hero:before{content:"";position:absolute;left:50%;top:60px;width:100vw;transform:translateX(-50%);height:64px;background:url(assets/garland.svg) repeat-x center top/360px 64px;pointer-events:none;z-index:1;opacity:.95}
+.hero:after{content:"";position:absolute;right:1%;top:118px;width:112px;height:157px;background:url(assets/baubles.svg) no-repeat center/contain;pointer-events:none;z-index:1}
+.hero-copy{padding-top:34px}
+.eyebrow i{background:none;width:auto;height:auto;border-radius:0}
+.hero .eyebrow i:before{content:"❄";color:#bfe3ff;font-size:14px;font-style:normal}
+/* леденцовая полоска над ключевыми карточками */
+.countdown-wrap,.capsule-section{border-top:0;background-clip:padding-box;position:relative}
+.countdown-wrap:before,.capsule-section:before{content:"";position:absolute;left:26px;right:26px;top:0;height:5px;border-radius:0 0 6px 6px;background:repeating-linear-gradient(115deg,#ff5e91 0 12px,#fff5ed 12px 24px)}
+.capsule-section:before{background:repeating-linear-gradient(115deg,#4fbf8f 0 12px,#fff5ed 12px 24px)}
+/* изумрудное и золотое свечение вместо одного розового */
+.ambient--two{background:radial-gradient(circle,#2fae7a38 0,transparent 66%)}
+.gift-card--gold{background:linear-gradient(155deg,#a07a3e,#3d2430 76%)}
+/* снежный сугроб внизу */
+footer{position:relative;padding-top:120px;margin-top:40px}
+footer:before{content:"";position:absolute;left:0;right:0;top:0;height:90px;background:url(assets/snowdrift.svg) no-repeat bottom/100% 100%;opacity:.9}
+footer span,footer b{position:relative}
+@media(max-width:700px){
+  .hero:before{top:56px;height:52px;background-size:290px 52px}
+  .hero:after{width:86px;height:120px;right:2%;top:100px}
+}
+footer{margin-top:0}
+@media(max-width:700px){
+  .hero:after{width:72px;height:100px;top:98px;right:3%}
+  .hero-copy{padding-top:92px}
+}
