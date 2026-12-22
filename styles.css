@@ -284,3 +284,29 @@ footer{margin-top:0}
   .hero:after{width:72px;height:100px;top:98px;right:3%}
   .hero-copy{padding-top:92px}
 }
+
+/* ===== Светлая палитра: ягодно-сливовые тона вместо почти чёрных ===== */
+:root{--bg:#3a1a3c;--panel:#4a2248;--panel2:#552a50;--muted:#e3cfdb;--line:rgba(255,236,246,.24)}
+body{background:radial-gradient(ellipse at 50% -8%,#a2487a 0,transparent 48%),linear-gradient(180deg,#4a2248 0%,#3d1b3e 50%,#32163a 100%)}
+.ambient--one{background:radial-gradient(circle,#ff6aa655 0,transparent 66%)}
+.ambient--two{background:radial-gradient(circle,#3fc58c44 0,transparent 66%)}
+.hero-halo{background:radial-gradient(circle,#ffd58b66 0,#ff7ba033 42%,transparent 72%)}
+.countdown-wrap{background:linear-gradient(125deg,#6a2f5c,#4d2350)}
+.story-card{background:linear-gradient(120deg,#65305b,#4a2350)}
+.story-art{background:radial-gradient(circle at 50% 40%,#c25f86 0,#76386a 38%,#47234f 78%)}
+.game-panel{background:radial-gradient(circle at 100% 0,#a1457a99,transparent 48%),linear-gradient(130deg,#632c5a,#47224d)}
+.promise-section{background:linear-gradient(120deg,#69305c,#4b2450)}
+.capsule-section{background:radial-gradient(ellipse at 15% 20%,#b24f84 0,transparent 58%),linear-gradient(125deg,#68305e,#44214b)}
+.hunt-panel{background:linear-gradient(120deg,#65305b,#47224d)}
+.gift-card--rose{background:linear-gradient(155deg,#c24b7c,#6a2d5c 76%)}
+.gift-card--gold{background:linear-gradient(155deg,#cf9a52,#6a3c52 76%)}
+.gift-card--berry{background:linear-gradient(155deg,#a8478a,#552a62 76%)}
+.gift-card--secret{background:linear-gradient(155deg,#7f5aa0,#3f2760 76%)}
+.date-options button,.answers button{background:#ffffff1f}
+.final-section{background:radial-gradient(ellipse at 50% 100%,#c2608f 0,transparent 62%),linear-gradient(180deg,#4a2248,#3a1a3e)}
+.modal-backdrop{background:#2a1230ee}
+.hero-lead,.story-copy>p:not(.eyebrow),.capsule-copy>p:not(.eyebrow),.postcard-desc,.section-heading>p:last-child,.game-sub{color:#f3e4ec}
+.brand,.top-link,.year-chip{color:#fff0f6}
+.time-unit span,.hero-time,.scroll-cue,.countdown-intro p:last-child{color:#e6d0dc}
+.hero-signature,.countdown-note{color:#f0d9e5}
+footer{color:#e9d3df}
