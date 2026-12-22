@@ -68,4 +68,24 @@ safe(()=>{
  const sec=$("#seconds");
  if(sec)new MutationObserver(()=>restart(sec,"tick")).observe(sec,{childList:true,characterData:true,subtree:true});
 });
+
+/* 5. Частицы вокруг касания: один холст, не больше 48 частиц, цикл работает только пока они есть */
+safe(()=>{
+ if(reduce)return;
+ const cv=document.createElement("canvas");cv.setAttribute("aria-hidden","true");
+ cv.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60";
+ document.body.appendChild(cv);const cx=cv.getContext("2d");if(!cx)return;
+ let w=0,h=0,dpr=1;const fit=()=>{dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};
+ fit();addEventListener("resize",fit,{passive:true});
+ const P=[],MAX=48,cols=["#ff8db8","#ffd58b","#fff5ed","#ff5e91","#8fe3b8"];let raf=0,last=0,lastMove=0;
+ const star=(x,y,r)=>{cx.beginPath();cx.moveTo(x,y-r);cx.lineTo(x+r*.32,y-r*.32);cx.lineTo(x+r,y);cx.lineTo(x+r*.32,y+r*.32);cx.lineTo(x,y+r);cx.lineTo(x-r*.32,y+r*.32);cx.lineTo(x-r,y);cx.lineTo(x-r*.32,y-r*.32);cx.closePath();cx.fill()};
+ const spawn=(x,y,n,spd)=>{for(let i=0;i<n&&P.length<MAX;i++){const a=Math.random()*6.283,v=(.4+Math.random())*spd;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.6,life:1,dec:.016+Math.random()*.014,r:2+Math.random()*3.2,c:cols[i%cols.length],k:Math.random()<.4?1:0})}if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+ const tick=t=>{const dt=Math.min(2.2,(t-last)/16.7||1);last=t;cx.clearRect(0,0,w,h);
+  for(let i=P.length-1;i>=0;i--){const q=P[i];q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=.045*dt;q.vx*=.985;q.life-=q.dec*dt;if(q.life<=0){P.splice(i,1);continue}
+   cx.globalAlpha=Math.max(0,q.life);cx.fillStyle=q.c;if(q.k)star(q.x,q.y,q.r*1.7);else{cx.beginPath();cx.arc(q.x,q.y,q.r*(.5+q.life*.5),0,6.283);cx.fill()}}
+  cx.globalAlpha=1;raf=P.length?requestAnimationFrame(tick):0;if(!raf)cx.clearRect(0,0,w,h)};
+ addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;spawn(e.clientX,e.clientY,14,2.6)},{passive:true});
+ addEventListener("pointermove",e=>{if(e.pointerType==="mouse"&&!e.buttons)return;const n=performance.now();if(n-lastMove<70)return;lastMove=n;spawn(e.clientX,e.clientY,2,1.4)},{passive:true});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden){P.length=0;cancelAnimationFrame(raf);raf=0;cx.clearRect(0,0,w,h)}});
+});
 })();
