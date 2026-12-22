@@ -433,3 +433,8 @@ h2{font-size:clamp(32px,8.6vw,54px)}
 .capsule-copy .btn-outline{color:var(--red);border-color:var(--red)}
 .capsule-copy .btn-outline:disabled{opacity:.7}
 @media(max-width:700px){.hero-visual:after{left:-2px;bottom:28px}}
+/* линейки только под строками текста, не поверх букв */
+.letter-card--pink{background:#f9dfd9!important}
+.letter-card--cream{background:#f7ecd9!important}
+.letter-card p{background:repeating-linear-gradient(180deg,transparent 0 30px,var(--rule) 30px 31px);line-height:31px;padding-bottom:0;margin:14px 0 16px}
+.letter-card--pink{--rule:#d9a0a8}.letter-card--cream{--rule:#cdb590}
