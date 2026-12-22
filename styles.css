@@ -438,3 +438,10 @@ h2{font-size:clamp(32px,8.6vw,54px)}
 .letter-card--cream{background:#f7ecd9!important}
 .letter-card p{background:repeating-linear-gradient(180deg,transparent 0 30px,var(--rule) 30px 31px);line-height:31px;padding-bottom:0;margin:14px 0 16px}
 .letter-card--pink{--rule:#d9a0a8}.letter-card--cream{--rule:#cdb590}
+
+/* закрытие письма: чуть вправо, затем быстро влево и растворяется */
+.modal.closing .modal-card{animation:modalAway .42s cubic-bezier(.4,0,.8,.4) forwards;pointer-events:none}
+.modal.closing .modal-backdrop{animation:backdropOut .42s ease-out forwards}
+.modal.closing .modal-card>*{animation:none}
+@keyframes modalAway{0%{transform:translateX(0) rotate(0);opacity:1}28%{transform:translateX(26px) rotate(1.2deg);opacity:1}100%{transform:translateX(-115%) rotate(-3deg);opacity:0}}
+@keyframes backdropOut{to{opacity:0}}
