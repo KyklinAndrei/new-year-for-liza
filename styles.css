@@ -445,3 +445,14 @@ h2{font-size:clamp(32px,8.6vw,54px)}
 .modal.closing .modal-card>*{animation:none}
 @keyframes modalAway{0%{transform:translateX(0) rotate(0);opacity:1}28%{transform:translateX(26px) rotate(1.2deg);opacity:1}100%{transform:translateX(-115%) rotate(-3deg);opacity:0}}
 @keyframes backdropOut{to{opacity:0}}
+
+/* картинки: бумажные снимки, приколотые друг под другом */
+.pics-section{padding-bottom:110px}
+.pics-head{margin-bottom:34px}
+.pics-head h2{color:var(--paper)}
+.pics-stack{display:grid;gap:22px;max-width:620px;margin:0 auto}
+.pic{margin:0;padding:12px 12px 14px;background:var(--paper);border-radius:3px;box-shadow:6px 7px 0 rgba(4,20,14,.45);position:relative}
+.pic img{display:block;width:100%;height:auto;border-radius:2px}
+.pic:before{content:"";position:absolute;top:-11px;left:50%;width:74px;height:22px;margin-left:-37px;background:rgba(224,174,82,.85);transform:rotate(-3deg);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.pic--1{transform:rotate(-1.2deg)}.pic--2{transform:rotate(1deg);margin-left:14px}.pic--3{transform:rotate(-.6deg);outline:3px solid var(--red);outline-offset:-3px}
+.pic--3:after{content:"♥";position:absolute;right:-10px;bottom:-14px;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--red);color:#fff7ec;font-size:22px;box-shadow:0 3px 0 var(--red-d)}
