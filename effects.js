@@ -88,4 +88,14 @@ safe(()=>{
  addEventListener("pointermove",e=>{if(e.pointerType==="mouse"&&!e.buttons)return;const n=performance.now();if(n-lastMove<70)return;lastMove=n;spawn(e.clientX,e.clientY,2,1.4)},{passive:true});
  document.addEventListener("visibilitychange",()=>{if(document.hidden){P.length=0;cancelAnimationFrame(raf);raf=0;cx.clearRect(0,0,w,h)}});
 });
+
+/* 6. Записки на каждый месяц */
+safe(()=>{
+ const N=[["Январь", "Начнём год с тёплого утра: я напишу тебе первым, просто чтобы ты улыбнулась раньше всех дел."], ["Февраль", "Будем греться друг о друга. Чай, плед и разговоры ни о чём — самые уютные на свете."], ["Март", "Найду для тебя первый весенний цветок. Любой, но такой, который скажет: «я о тебе думал»."], ["Апрель", "Пойдём гулять без цели. Мне нравится идти рядом с тобой, куда бы ни привела дорога."], ["Май", "Хочу, чтобы ты хоть раз выспалась вдоволь, а я принёс тебе завтрак и ничего не просил взамен."], ["Июнь", "Сделаем одну смешную, совсем не идеальную фотографию, которую будем хранить всегда."], ["Июль", "Поймаем закат вдвоём. Пусть он тянется дольше, чем обычно."], ["Август", "Съедим что-нибудь очень вкусное и потом долго будем спорить, кто был прав."], ["Сентябрь", "Новая осень, новая привычка. Моя любимая: слушать, как ты рассказываешь про свой день."], ["Октябрь", "В самый холодный вечер укрою тебя и скажу: не бойся, я рядом."], ["Ноябрь", "Буду гордиться тобой вслух. За большое и за самое маленькое."], ["Декабрь", "Встретим следующий Новый год тоже вместе. А это письмо ты откроешь ещё раз."]];
+ const g=document.querySelector(".months-grid");if(!g)return;
+ const name=document.getElementById("monthName"),text=document.getElementById("monthText"),box=document.getElementById("monthNote");
+ g.addEventListener("click",ev=>{const b=ev.target.closest("[data-month]");if(!b)return;const i=+b.dataset.month,n=N[i];if(!n)return;
+  g.querySelectorAll(".stamp").forEach(x=>x.classList.toggle("is-on",x===b));b.classList.add("is-seen");
+  name.textContent=n[0];text.textContent=n[1];box.classList.remove("swap");void box.offsetWidth;box.classList.add("swap")});
+});
 })();

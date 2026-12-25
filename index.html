@@ -26,7 +26,7 @@
   <link rel="manifest" href="site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="Для Лизочки">
   <link rel="preload" href="assets/tree.svg" as="image" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=202612241133">
+  <link rel="stylesheet" href="styles.css?v=202612252111">
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -43,7 +43,7 @@
       <div class="hero-copy">
         <p class="eyebrow"><i></i> маленькое приключение только для тебя</p>
         <h1>Солнышко,<br><em>это всё</em><br>для тебя.</h1>
-        <p class="hero-lead">Я собрал здесь немного праздничного волшебства: письма, маленькие задания, подарки и секрет, который я оставил напоследок. Не спеши, котёнок. Этот вечер — твой. ❤️</p>
+        <p class="hero-lead">Здесь письма, несколько маленьких заданий, подарки и один секрет: я оставил его напоследок. Открывай по порядку и не торопись, котёнок. Этот вечер только твой.</p>
         <div class="hero-actions"><button class="btn btn-primary" id="startBtn" type="button">Начать приключение <span>→</span></button></div>
         <div class="hero-signature"><span class="signature-line"></span> с теплом, даже на расстоянии</div>
       </div>
@@ -60,7 +60,7 @@
       <div class="timer" aria-label="Обратный отсчёт до Нового года">
         <div class="time-unit"><strong id="days">—</strong><span>дней</span></div><b>:</b><div class="time-unit"><strong id="hours">—</strong><span>часов</span></div><b>:</b><div class="time-unit"><strong id="minutes">—</strong><span>минут</span></div><b>:</b><div class="time-unit"><strong id="seconds">—</strong><span>секунд</span></div>
       </div>
-      <p class="countdown-note" id="countdownMessage">Пусть впереди будет больше счастливых поводов быть рядом. ✨</p>
+      <p class="countdown-note" id="countdownMessage">Пусть в 2027 у нас будет ещё больше причин радоваться вместе.</p>
     </section>
 
     <section class="section letter-intro reveal" id="letters">
@@ -104,7 +104,7 @@
 
     <section class="section mini-game reveal" id="game">
       <div class="section-kicker"><span>04</span><span>маленькая проверка</span><span class="kicker-rule"></span></div>
-      <div class="game-panel"><div class="game-number">?</div><p class="eyebrow">вопрос для самой очаровательной врединки</p><h2>Что я сделаю<br><em>при нашей встрече?</em></h2><p class="game-sub">Выбери самый правильный ответ. Подсказка: он очень тёплый. 😁</p><div class="answers"><button type="button" data-answer="wrong"><span>A</span> Спрячу все вкусняшки и буду отрицать</button><button type="button" data-answer="right"><span>B</span> Крепко-крепко тебя обниму</button><button type="button" data-answer="wrong"><span>C</span> Устрою чемпионат по подмигиванию</button></div><p class="game-result" id="gameResult" aria-live="polite"></p></div>
+      <div class="game-panel"><div class="game-number">?</div><p class="eyebrow">вопрос для самой очаровательной врединки</p><h2>Что я сделаю<br><em>при нашей встрече?</em></h2><p class="game-sub">Выбери ответ, который кажется тебе самым верным. Намёк: он очень тёплый.</p><div class="answers"><button type="button" data-answer="wrong"><span>A</span> Спрячу все вкусняшки и буду отрицать</button><button type="button" data-answer="right"><span>B</span> Крепко-крепко тебя обниму</button><button type="button" data-answer="wrong"><span>C</span> Устрою чемпионат по подмигиванию</button></div><p class="game-result" id="gameResult" aria-live="polite"></p></div>
     </section>
 
     <section class="section hunt-section reveal" id="hunt">
@@ -143,9 +143,15 @@
       </div>
     </section>
 
+    <section class="section months-section reveal" id="months">
+      <div class="months-head"><p class="eyebrow">двенадцать записок про то, что будет</p><h2>Весь год —<br>по записке.</h2><p class="months-lead">Нажимай на месяц. За каждым спрятано маленькое желание, которое я хочу исполнить.</p></div>
+      <div class="months-grid" role="group" aria-label="Месяцы 2027 года"><button class="stamp" type="button" data-month="0"><b>01</b><span>янв</span></button><button class="stamp" type="button" data-month="1"><b>02</b><span>фев</span></button><button class="stamp" type="button" data-month="2"><b>03</b><span>мар</span></button><button class="stamp" type="button" data-month="3"><b>04</b><span>апр</span></button><button class="stamp" type="button" data-month="4"><b>05</b><span>май</span></button><button class="stamp" type="button" data-month="5"><b>06</b><span>июн</span></button><button class="stamp" type="button" data-month="6"><b>07</b><span>июл</span></button><button class="stamp" type="button" data-month="7"><b>08</b><span>авг</span></button><button class="stamp" type="button" data-month="8"><b>09</b><span>сен</span></button><button class="stamp" type="button" data-month="9"><b>10</b><span>окт</span></button><button class="stamp" type="button" data-month="10"><b>11</b><span>ноя</span></button><button class="stamp" type="button" data-month="11"><b>12</b><span>дек</span></button></div>
+      <article class="month-note" id="monthNote" aria-live="polite"><p class="month-name" id="monthName">Выбери месяц</p><p class="month-text" id="monthText">Любой, какой понравится. Они все про нас.</p></article>
+    </section>
+
     <section class="section postcard-section reveal" id="postcard">
       <div class="section-kicker"><span>07</span><span>маленькая открытка</span><span class="kicker-rule"></span></div>
-      <div class="postcard-layout"><div><p class="eyebrow">сделай её по своему вкусу</p><h2>Открытка,<br><em>только твоя.</em></h2><p class="postcard-desc">Выбери настроение и пожелание — и я создам для тебя открытку, которую можно сохранить себе на память.</p><div class="postcard-controls"><label>Цвет<select id="cardTheme"><option value="rose">Розовое сияние</option><option value="gold">Золотая сказка</option><option value="berry">Ягодный праздник</option></select></label><label>Пожелание<select id="cardWish"><option value="joy">Больше радости</option><option value="dream">Смелых мечтаний</option><option value="warm">Тепла и заботы</option><option value="meet">Ярких встреч</option></select></label><button class="btn btn-primary" id="makeCardBtn" type="button">Создать открытку ✨</button><button class="btn btn-text" id="downloadCardBtn" type="button" disabled>Сохранить открытку ↓</button><p class="postcard-status" id="postcardStatus" aria-live="polite">Когда выберешь, нажми «Создать открытку». ✨</p><img class="card-image" id="cardImage" alt="Готовая открытка для Лизы. Нажми и удерживай, чтобы сохранить." hidden></div></div><div class="postcard-stage is-empty"><div class="postcard-placeholder" id="postcardPlaceholder"><span class="ph-icon" aria-hidden="true">✉</span><b>Здесь появится твоя открытка</b><small>Она будет только твоей, и такой больше ни у кого нет.</small></div><button class="postcard-preview postcard-preview--stars" id="postcardPreview" type="button" aria-label="Перевернуть главную открытку"><span class="star-stamp">✦ 2027 ✦</span><span class="star-map" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b>♥</b></span><span class="star-card-kicker">ПИСЬМО ИЗ БУДУЩЕГО</span><strong class="star-card-title">Я хочу быть<br>с тобой</strong><span class="star-card-message">Я хочу провести этот год и следующие вместе с тобой. Пусть впереди у нас будет ещё много счастливых моментов, тёплых разговоров и долгожданных встреч.</span><small>С теплом, твой человек ♥</small><span class="postcard-back"><b>Моя Лизочка,</b><br>пусть каждый следующий год будет ещё одной главой нашей истории. Я хочу проживать её вместе с тобой. ❤️</span></button><div class="postcard-effects" aria-label="Дополнительные эффекты открытки"><button type="button" id="flipCardBtn">↻ Перевернуть</button><button type="button" id="openCardEnvelope">✉ Открыть конверт</button><button type="button" id="shakeSnowglobe">❄ Встряхнуть шар</button><button type="button" id="cardHearts">♥ Послать сердечки</button></div><div class="card-envelope" id="cardEnvelope" aria-live="polite"><span>♥</span><b>Для моей Лизочки</b><p>Этот год и все следующие я хочу встречать вместе с тобой.</p></div><div class="mini-snowglobe" id="miniSnowglobe" aria-label="Снежный шар с ёлкой"><span>✦</span><b>♥</b><i>❄</i></div></div></div>
+      <div class="postcard-layout"><div><p class="eyebrow">сделай её по своему вкусу</p><h2>Открытка,<br><em>только твоя.</em></h2><p class="postcard-desc">Выбери настроение и пожелание, и я соберу для тебя открытку, которую можно сохранить на память.</p><div class="postcard-controls"><label>Цвет<select id="cardTheme"><option value="rose">Розовое сияние</option><option value="gold">Золотая сказка</option><option value="berry">Ягодный праздник</option></select></label><label>Пожелание<select id="cardWish"><option value="joy">Больше радости</option><option value="dream">Смелых мечтаний</option><option value="warm">Тепла и заботы</option><option value="meet">Ярких встреч</option></select></label><button class="btn btn-primary" id="makeCardBtn" type="button">Создать открытку ✨</button><button class="btn btn-text" id="downloadCardBtn" type="button" disabled>Сохранить открытку ↓</button><p class="postcard-status" id="postcardStatus" aria-live="polite">Когда выберешь, нажми «Создать открытку». ✨</p><img class="card-image" id="cardImage" alt="Готовая открытка для Лизы. Нажми и удерживай, чтобы сохранить." hidden></div></div><div class="postcard-stage is-empty"><div class="postcard-placeholder" id="postcardPlaceholder"><span class="ph-icon" aria-hidden="true">✉</span><b>Здесь появится твоя открытка</b><small>Она будет только твоей, и такой больше ни у кого нет.</small></div><button class="postcard-preview postcard-preview--stars" id="postcardPreview" type="button" aria-label="Перевернуть главную открытку"><span class="star-stamp">✦ 2027 ✦</span><span class="star-map" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b>♥</b></span><span class="star-card-kicker">ПИСЬМО ИЗ БУДУЩЕГО</span><strong class="star-card-title">Я хочу быть<br>с тобой</strong><span class="star-card-message">Я хочу провести этот год и следующие вместе с тобой. Пусть впереди у нас будет ещё много счастливых моментов, тёплых разговоров и долгожданных встреч.</span><small>С теплом, твой человек ♥</small><span class="postcard-back"><b>Моя Лизочка,</b><br>пусть каждый следующий год будет ещё одной главой нашей истории. Я хочу проживать её вместе с тобой. ❤️</span></button><div class="postcard-effects" aria-label="Дополнительные эффекты открытки"><button type="button" id="flipCardBtn">↻ Перевернуть</button><button type="button" id="openCardEnvelope">✉ Открыть конверт</button><button type="button" id="shakeSnowglobe">❄ Встряхнуть шар</button><button type="button" id="cardHearts">♥ Послать сердечки</button></div><div class="card-envelope" id="cardEnvelope" aria-live="polite"><span>♥</span><b>Для моей Лизочки</b><p>Этот год и все следующие я хочу встречать вместе с тобой.</p></div><div class="mini-snowglobe" id="miniSnowglobe" aria-label="Снежный шар с ёлкой"><span>✦</span><b>♥</b><i>❄</i></div></div></div>
     </section>
 
     <section class="final-section" id="final">
@@ -160,6 +166,6 @@
   </div>
   <button class="heart-fab" id="heartFab" type="button" aria-label="Найдено сердечек: 0 из 5. Нажми, чтобы я подсказал, где искать следующее"><span class="fab-heart">♥</span><b id="fabCount">0/5</b></button>
   <script src="script.js?v=202612222013" defer></script>
-  <script src="effects.js?v=202612222006" defer></script>
+  <script src="effects.js?v=202612252111" defer></script>
 </body>
 </html>
