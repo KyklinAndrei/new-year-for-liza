@@ -13,7 +13,7 @@ let progress=readProgress(),activeDate=progress.date||null;
 function saveProgress(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({opened:[...opened],found:[...found],date:activeDate,theme:$("#cardTheme").value,wish:$("#cardWish").value}))}catch{}}
 function refreshGiftUI(){$$("[data-gift]").forEach((card,i)=>{card.classList.toggle("is-opened",opened.has(i));card.disabled=i===3&&![0,1,2].every(n=>opened.has(n))});$("#giftHint").textContent="Открыто "+opened.size+" из 4. "+(opened.size===4?"Все сюрпризы раскрыты. ❤️":"Последний подарок откроется после первых трёх.");}
 function showModal(){lastFocus=document.activeElement;lockedScrollY=window.scrollY;modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.position="fixed";document.body.style.top="-"+lockedScrollY+"px";document.body.style.width="100%";$(".modal-close").focus()}
-function closeModal(){if(!modal.classList.contains("open")||modal.classList.contains("closing"))return;modal.setAttribute("aria-hidden","true");if(reduceMotion)modal.classList.remove("open");else{modal.classList.add("closing");setTimeout(()=>modal.classList.remove("open","closing"),430)}const root=document.documentElement;root.style.scrollBehavior="auto";document.body.style.position="";document.body.style.top="";document.body.style.width="";window.scrollTo(0,lockedScrollY);root.style.scrollBehavior="";if(lastFocus?.focus)lastFocus.focus({preventScroll:true})}
+function closeModal(){if(!modal.classList.contains("open")||modal.classList.contains("closing"))return;stopFinalLetter();modal.setAttribute("aria-hidden","true");if(reduceMotion){modal.classList.remove("open");modalCard.classList.remove("final-mode")}else{modal.classList.add("closing");setTimeout(()=>{modal.classList.remove("open","closing");modalCard.classList.remove("final-mode")},430)}const root=document.documentElement;root.style.scrollBehavior="auto";document.body.style.position="";document.body.style.top="";document.body.style.width="";window.scrollTo(0,lockedScrollY);root.style.scrollBehavior="";if(lastFocus?.focus)lastFocus.focus({preventScroll:true})}
 function burst(count=24){if(reduceMotion)return;for(let i=0;i<count;i++){const el=document.createElement("span");el.className="burst-heart";el.textContent=Math.random()>.35?"♥":"✦";el.style.left=(35+Math.random()*30)+"%";el.style.top=(45+Math.random()*15)+"%";el.style.setProperty("--dx",(Math.random()*260-130)+"px");el.style.setProperty("--dy",(-80-Math.random()*210)+"px");document.body.append(el);setTimeout(()=>el.remove(),1400)}}
 function openGift(index){
  if(index===3&&![0,1,2].every(n=>opened.has(n))){$("#modalIcon").textContent="🔒";$("#modalEyebrow").textContent="секрет пока подождёт";$("#modalTitle").textContent="Ещё немного терпения";$("#modalText").innerHTML="<p>Сначала открой первые три подарка, солнышко. Последний сюрприз уже почти готов — но пусть он дождётся своего момента. 🤫</p>";$("#modalNext").textContent="Хорошо ♥";$("#modalNext").onclick=closeModal;showModal();return}
@@ -24,6 +24,25 @@ function openFinalLetter(){
  $("#modalIcon").textContent="✉";$("#modalEyebrow").textContent="самое главное · письмо из будущего";$("#modalTitle").textContent="Я хочу проживать всё это вместе с тобой";
  $("#modalText").innerHTML="<p>Моя любимая Лизочка.</p><p>Я хочу провести этот год вместе с тобой. И следующие годы тоже. Хочу, чтобы впереди у нас было много поводов улыбаться, долгих разговоров, маленьких приключений и счастливых моментов, которые однажды станут нашими воспоминаниями.</p><p>Я знаю, что сейчас нас разделяет расстояние, но оно ничего не меняет в моих чувствах. Я очень хочу того дня, когда смогу не просто написать, что скучаю, а подойти к тебе, крепко обнять и больше не смотреть на часы, чтобы успеть поговорить.</p><p>Я не обещаю, что каждый день будет идеальным. Но обещаю стараться, слышать тебя, радовать и напоминать, как сильно я тебя ценю. Мне хочется идти дальше вместе с тобой — не только в этот Новый год, но и во все следующие, которые нам ещё предстоят.</p><p>С Новым 2027 годом, моё солнышко. Спасибо, что ты есть у меня.</p><p><em>Тот, кто очень ждёт встречи с тобой. ❤️</em></p>";
  $("#modalNext").textContent="Закрыть письмо ♥";$("#modalNext").onclick=closeModal;showModal();burst(30);
+ playFinalLetter();
+}
+let finalTimers=[];
+function stopFinalLetter(){finalTimers.forEach(clearTimeout);finalTimers=[]}
+function playFinalLetter(){
+ stopFinalLetter();modalCard.classList.add("final-mode");modalCard.scrollTop=0;
+ const ps=$$("#modalText p"),next=$("#modalNext");let t=900,manual=false;
+ const stop=()=>{manual=true};modalCard.addEventListener("touchstart",stop,{once:true,passive:true});modalCard.addEventListener("wheel",stop,{once:true,passive:true});
+ if(reduceMotion){ps.forEach(p=>{p.style.opacity=1;p.style.animation="none"});next.style.opacity=1;next.style.animation="none";return}
+ ps.forEach((p,i)=>{
+  const last=i===ps.length-1,pre=i===ps.length-2,gap=Math.min(3400,1300+(p.textContent.length*16));
+  p.style.animationDelay=t+"ms";
+  const at=t;finalTimers.push(setTimeout(()=>{if(!manual)modalCard.scrollTo({top:Math.max(0,p.offsetTop-120),behavior:"smooth"});
+   if(pre){burst(14);if(navigator.vibrate)navigator.vibrate([40,90,40])}
+   if(last){burst(46);if(navigator.vibrate)navigator.vibrate([60,100,60,100,120])}
+   else if(i>0&&i%2===0)burst(8)},at+500));
+  t+=i===0?1400:gap;
+ });
+ next.style.animationDelay=(t+300)+"ms";
 }
 $$("[data-gift]").forEach(b=>b.addEventListener("click",()=>openGift(Number(b.dataset.gift))));$$("[data-close]").forEach(b=>b.addEventListener("click",closeModal));$("#finalGiftBtn").addEventListener("click",openFinalLetter);$("#modalNext").addEventListener("click",closeModal);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))closeModal();if(e.key==="Tab"&&modal.classList.contains("open")){const f=$$("button:not([disabled])",modalCard);if(!f.length)return;if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0].focus()}}});
