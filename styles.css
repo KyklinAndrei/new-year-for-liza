@@ -475,3 +475,5 @@ h2{font-size:clamp(32px,8.6vw,54px)}
 .month-note.swap{animation:noteIn .4s cubic-bezier(.2,.7,.2,1)}
 @keyframes noteIn{from{opacity:0;transform:translateY(8px) rotate(-.6deg)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.month-note.swap{animation:none}}
+.stamp--bd{position:relative}
+.stamp--bd:before{content:"🎂";position:absolute;top:-9px;right:-9px;width:26px;height:26px;display:grid;place-items:center;font-size:14px;background:var(--gold);border-radius:50%;box-shadow:0 2px 0 rgba(0,0,0,.25)}
